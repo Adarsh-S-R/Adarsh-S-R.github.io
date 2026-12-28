@@ -1,40 +1,34 @@
-import { SectionHeader } from "@/components/SectionHeader";
+import { DotDrawing } from "@/components/DotDrawing";
+import { ExternalLink } from "@/components/ExternalLink";
+import { Section } from "@/components/Section";
 import { projects } from "@/lib/content";
 
 export function Projects() {
   return (
-    <section id="projects" className="w-full py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-        <SectionHeader index="03" eyebrow="Building" title="Projects" />
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {projects.map((p) => (
-            <div key={p.name} className="card card-hover flex flex-col p-6">
-              <h3 className="font-display text-lg text-foreground">{p.name}</h3>
-              <p className="mt-1 text-[13.5px] font-medium text-accent">{p.tagline}</p>
-              <p className="mt-3 flex-1 text-[13.5px] leading-[1.6] text-foreground-soft">{p.desc}</p>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[12px] text-foreground-muted">{p.tags.join(" · ")}</p>
-                {"links" in p && p.links && (
-                  <div className="flex gap-3 text-[12.5px]">
-                    {p.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-foreground-soft underline decoration-border-strong underline-offset-4 hover:text-accent"
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
+    <Section id="projects" title="Projects">
+      <div className="grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map(({ name, drawing, alt, text, stack, link }, i) => {
+          const featured = i === 0;
+          return (
+            <article
+              key={name}
+              className={`flex flex-col gap-5 ${featured ? "sm:col-span-2 sm:flex-row sm:items-start sm:gap-10" : ""}`}
+            >
+              <div className={featured ? "sm:flex-[1.25]" : "max-w-65"}>
+                <DotDrawing name={drawing} alt={alt} />
               </div>
-            </div>
-          ))}
-        </div>
+              <div className={`flex flex-col gap-1.5 ${featured ? "sm:flex-1" : ""}`}>
+                <h3 className={`title ${featured ? "text-[34px]" : "text-2xl"}`}>{name}</h3>
+                <p className="text-soft">{text}</p>
+                <p className="text-base text-muted">{stack}</p>
+                <ExternalLink href={link.href} context={name}>
+                  {link.label}
+                </ExternalLink>
+              </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -35,22 +35,26 @@ type StageOptions = {
   interval: () => number;
   /** Draws one frame. `still` is true when motion is reduced. */
   draw: (now: number, still: boolean) => void;
-  /** Runs on the first draw and after each change of size. */
+  /** Runs before the first draw and before the draw after each change of size. */
   onResize?: () => void;
 };
 
 /**
- * Runs a drawing only while it is on screen. It redraws on resize and on theme
- * change, and shows a single still frame when the visitor asks for less motion.
+ * Runs a drawing only while it is on screen, and does no work before then. It
+ * redraws on resize and on theme change, and shows a single still frame when the visitor asks for less motion.
  */
 export function createStage({ canvas, interval, draw, onResize }: StageOptions) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
+  let resized = true;
   let frame = 0;
   let last = 0;
 
   const paint = () => {
-    if (canvas.clientWidth) draw(performance.now(), reduced.matches);
+    if (!visible || !canvas.clientWidth) return;
+    if (resized) onResize?.();
+    resized = false;
+    draw(performance.now(), reduced.matches);
   };
   const tick = (now: number) => {
     if (now - last >= interval()) {
@@ -66,7 +70,7 @@ export function createStage({ canvas, interval, draw, onResize }: StageOptions) 
   };
 
   const sizes = new ResizeObserver(() => {
-    onResize?.();
+    resized = true;
     restart();
   });
   const views = new IntersectionObserver(
@@ -74,7 +78,7 @@ export function createStage({ canvas, interval, draw, onResize }: StageOptions) 
       visible = entry?.isIntersecting ?? false;
       restart();
     },
-    { rootMargin: "80px" }
+    { rootMargin: "160px" }
   );
   const themes = new MutationObserver(paint);
 

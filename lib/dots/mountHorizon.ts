@@ -110,7 +110,8 @@ export function mountHorizon(canvas: HTMLCanvasElement, word: string) {
   let mounted = true;
   document.fonts.load(`400 100px ${family}`, word).then(
     () => {
-      if (!mounted) return;
+      // Before the first draw the grid is empty, and that draw will lay it out with the font in place.
+      if (!mounted || !columns) return;
       layout();
       stage.paint();
     },

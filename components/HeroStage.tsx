@@ -8,10 +8,15 @@ const TURN_MS = 7000;
 
 /** The large drawing, with the introduction on the left and what the drawing means on the right. */
 export function HeroStage({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const hero = useRef<ReturnType<typeof mountHero> | null>(null);
   const [index, setIndex] = useState(0);
+  /** Set once the visitor picks a drawing, which ends the rotation. */
   const [held, setHeld] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const paused = held || hovered || !visible;
   const scene = heroScenes[index]!;
 
   useEffect(() => {
@@ -24,6 +29,13 @@ export function HeroStage({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false));
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+
   const show = (next: number) => {
     if (next === index) return;
     hero.current?.show(next);
@@ -31,17 +43,21 @@ export function HeroStage({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => {
       const next = (index + 1) % heroScenes.length;
       hero.current?.show(next);
       setIndex(next);
     }, TURN_MS);
     return () => clearTimeout(timer);
-  }, [held, index]);
+  }, [paused, index]);
 
   return (
-    <>
+    <div
+      ref={root}
+      onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+      onPointerLeave={() => setHovered(false)}
+    >
       <canvas ref={canvas} role="img" aria-label={scene.alt} className="block aspect-200/82 w-full" />
       <div className="flex flex-wrap justify-between gap-x-16 gap-y-9 pt-11">
         {children}
@@ -73,6 +89,6 @@ export function HeroStage({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

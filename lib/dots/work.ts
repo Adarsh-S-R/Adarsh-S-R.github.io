@@ -174,9 +174,20 @@ const flag: Drawing = {
   },
 };
 
-export const workDrawings = { growth, letter, directory, globe, headlines, quiz, flag } satisfies Record<
-  string,
-  Drawing
->;
+/** Moves a drawing left so its edge lines up with the text below it. */
+const flushLeft = (drawing: Drawing, columns: number): Drawing => ({
+  ...drawing,
+  plot: (x, y, seconds) => drawing.plot(x + columns, y, seconds),
+});
+
+export const workDrawings = {
+  growth: flushLeft(growth, 3),
+  letter: flushLeft(letter, 1),
+  directory,
+  globe: flushLeft(globe, 18),
+  headlines: flushLeft(headlines, 4),
+  quiz: flushLeft(quiz, 2),
+  flag: flushLeft(flag, 14),
+} satisfies Record<string, Drawing>;
 
 export type WorkDrawing = keyof typeof workDrawings;

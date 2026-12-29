@@ -1,51 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useReplay } from "@/components/useReplay";
 
-const RED = 17;
-const DELAY_MS = 55;
+const COLUMNS = 20;
+const ROWS = 5;
+const RED = { column: 14, row: 1 };
+const DELAY_MS = 40;
 
 /** A hundred dots, one of them red. A ripple runs out from it on arrival, on hover and on tap. */
 export function OneInHundred() {
-  const svg = useRef<SVGSVGElement>(null);
-  const [run, setRun] = useState(0);
-  const ripple = () => setRun((count) => count + 1);
-
-  useEffect(() => {
-    if (!svg.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        ripple();
-      },
-      { threshold: 0.6 }
-    );
-    observer.observe(svg.current);
-    return () => observer.disconnect();
-  }, []);
+  const { target, run, replay } = useReplay<SVGSVGElement>();
 
   return (
     <svg
-      ref={svg}
-      viewBox="0 0 100 100"
+      ref={target}
+      viewBox={`0 0 ${COLUMNS * 10} ${ROWS * 10}`}
       role="img"
       aria-label="A hundred dots, with one in red"
-      onPointerEnter={ripple}
+      onPointerEnter={replay}
       className="block w-full"
     >
       <g key={run}>
-        {Array.from({ length: 100 }, (_, i) => {
-          const column = i % 10;
-          const row = Math.floor(i / 10);
-          const away = Math.hypot(column - (RED % 10), row - Math.floor(RED / 10));
+        {Array.from({ length: COLUMNS * ROWS }, (_, i) => {
+          const column = i % COLUMNS;
+          const row = Math.floor(i / COLUMNS);
+          const away = Math.hypot(column - RED.column, row - RED.row);
           return (
             <circle
               key={i}
               cx={column * 10 + 5}
               cy={row * 10 + 5}
-              r={i === RED ? 4.3 : 2.5}
-              className={`${i === RED ? "fill-accent" : "fill-ink"} ${run > 0 ? "ripple" : ""}`}
+              r={away === 0 ? 4 : 2.2}
+              className={`${away === 0 ? "fill-accent" : "fill-ink"} ${run > 0 ? "ripple" : ""}`}
               style={{ animationDelay: `${Math.round(away * DELAY_MS)}ms` }}
             />
           );

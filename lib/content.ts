@@ -12,9 +12,11 @@ export const links = {
 } as const;
 
 export const navigation = [
-  { label: "Experience", href: "/#experience" },
-  { label: "Research", href: "/#research" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Experience", section: "experience" },
+  { label: "Findings", section: "findings" },
+  { label: "Research", section: "research" },
+  { label: "Projects", section: "projects" },
+  { label: "Contact", section: "contact" },
 ] as const;
 
 export const heroScenes = [

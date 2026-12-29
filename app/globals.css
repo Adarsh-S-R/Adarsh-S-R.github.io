@@ -59,10 +59,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  [id] {
-    scroll-margin-top: 32px;
-  }
-
   button:not(:disabled) {
     cursor: pointer;
   }

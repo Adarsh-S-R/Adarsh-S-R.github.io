@@ -113,8 +113,8 @@ export type Project = {
   alt: string;
   text: string;
   stack: string;
-  /** Left out while the repository is private. */
-  link?: { label: string; href: string };
+  /** Empty while the repository is private. */
+  links: readonly { label: string; href: string }[];
 };
 
 export const projects: readonly Project[] = [
@@ -122,9 +122,12 @@ export const projects: readonly Project[] = [
     name: "KeylineAD",
     drawing: "directory",
     alt: "A directory tree drawn in dots, with one red path climbing to the top",
-    text: "Open-source Active Directory auditor with 197 checks, attack path analysis and reporting in a single Go binary.",
+    text: "Open-source Active Directory auditor with 197 checks, attack paths to Tier 0 and a preview of each fix.",
     stack: "Go, SQLite",
-    link: { label: "Visit site", href: "https://adarsh.triada.in/keylinead-web" },
+    links: [
+      { label: "Visit site", href: "https://adarsh.triada.in/keylinead-web" },
+      { label: "View repo", href: "https://github.com/Adarsh-S-R/KeylineAD" },
+    ],
   },
   {
     name: "TRIADA Threat",
@@ -132,7 +135,7 @@ export const projects: readonly Project[] = [
     alt: "A turning globe drawn in dots, with red signals",
     text: "Live map of ransomware claims, exploited vulnerabilities and botnet servers.",
     stack: "Next.js, Three.js",
-    link: { label: "View repo", href: "https://github.com/Team-Triada/triada-threat" },
+    links: [{ label: "View repo", href: "https://github.com/Team-Triada/triada-threat" }],
   },
   {
     name: "TRIADA News",
@@ -140,7 +143,7 @@ export const projects: readonly Project[] = [
     alt: "A moving list of headlines drawn in dots, some flagged in red",
     text: "Hourly security news from more than 30 sources, with exploited vulnerabilities flagged.",
     stack: "Next.js, GitHub Actions, Gemini",
-    link: { label: "View repo", href: "https://github.com/Team-Triada/triada-news" },
+    links: [{ label: "View repo", href: "https://github.com/Team-Triada/triada-news" }],
   },
   {
     name: "Proct",
@@ -148,6 +151,7 @@ export const projects: readonly Project[] = [
     alt: "A countdown clock beside four answers, one chosen, drawn in dots",
     text: "Online quiz platform with question order, timing and grading enforced on the server.",
     stack: "Next.js, Prisma, PostgreSQL",
+    links: [],
   },
   {
     name: "TRIADA Labs",
@@ -155,6 +159,7 @@ export const projects: readonly Project[] = [
     alt: "A red flag waving on a pole, drawn in dots",
     text: "CTF platform with team management, dynamic scoring and a live scoreboard.",
     stack: "React, Express, MariaDB",
+    links: [],
   },
 ];
 

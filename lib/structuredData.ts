@@ -91,11 +91,12 @@ export const homeGraph = {
     },
     person,
     triada,
-    ...projects.map(({ name, text, link }) => ({
+    ...projects.map(({ name, text, links: [main, ...others] }) => ({
       "@type": "CreativeWork",
       name,
       description: text,
-      ...(link && { url: link.href }),
+      ...(main && { url: main.href }),
+      ...(others.length > 0 && { sameAs: others.map(({ href }) => href) }),
       author: { "@id": id("person") },
     })),
   ],

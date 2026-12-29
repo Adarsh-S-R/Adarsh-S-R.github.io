@@ -7,7 +7,7 @@ export function Projects() {
   return (
     <Section id="projects" title="Projects">
       <div className="grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map(({ name, drawing, alt, text, stack, link }, i) => {
+        {projects.map(({ name, drawing, alt, text, stack, links }, i) => {
           const featured = i === 0;
           return (
             <article
@@ -21,11 +21,13 @@ export function Projects() {
                 <h3 className={`title ${featured ? "text-[34px]" : "text-2xl"}`}>{name}</h3>
                 <p className="text-soft">{text}</p>
                 <p className="text-base text-muted">{stack}</p>
-                {link && (
-                  <ExternalLink href={link.href} context={name}>
-                    {link.label}
-                  </ExternalLink>
-                )}
+                <div className="flex flex-wrap gap-x-6">
+                  {links.map(({ label, href }) => (
+                    <ExternalLink key={href} href={href} context={name}>
+                      {label}
+                    </ExternalLink>
+                  ))}
+                </div>
               </div>
             </article>
           );

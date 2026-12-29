@@ -1,47 +1,62 @@
 import Link from "next/link";
+import { CopyEmail } from "@/components/CopyEmail";
 import { Horizon } from "@/components/Horizon";
+import { Section } from "@/components/Section";
 import { links } from "@/lib/content";
 
 const PROFILES = [
-  { label: "Writing", href: links.writing },
-  { label: "GitHub", href: links.github },
-  { label: "LinkedIn", href: links.linkedin },
-  { label: "X", href: links.x },
+  { label: "Writing", detail: "research.triada.in", href: links.writing },
+  { label: "GitHub", detail: "Adarsh-S-R", href: links.github },
+  { label: "LinkedIn", detail: "adarsh-sr", href: links.linkedin },
+  { label: "X", detail: "@adarsh_sr_", href: links.x },
 ];
+
+const ROW =
+  "group flex min-h-14 items-center justify-between gap-4 border-t border-rule md:flex-col md:items-start md:justify-start md:gap-0.5 md:border-t-0";
+
+function Entry({ label, detail }: { label: string; detail: string }) {
+  return (
+    <>
+      <span className="font-medium transition-colors group-hover:text-accent">{label}</span>
+      <span className="text-base text-muted">{detail}</span>
+    </>
+  );
+}
 
 export function Footer() {
   return (
-    <footer id="contact" className="mt-28 sm:mt-34">
+    <footer>
       <div className="page">
-        <div className="flex flex-wrap justify-between gap-x-16 gap-y-8 border-t border-rule pt-12 pb-14 text-base">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-muted">Contact</h2>
-            <a href={`mailto:${links.email}`} className="link py-2">
-              {links.email}
-            </a>
-          </div>
-          <div className="flex flex-wrap gap-x-16 gap-y-8">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-muted">Current role</h2>
-              <p className="py-2">
-                Security Consultant
-                <br />
-                Bangalore, India
-              </p>
+        <Section id="contact" title="Contact">
+          <div className="flex flex-col gap-3">
+            <p className="text-soft">Security Consultant, Bangalore, India</p>
+            <div className="flex flex-wrap items-center gap-x-9 gap-y-3">
+              <a
+                href={`mailto:${links.email}`}
+                className="link font-serif text-[clamp(26px,4.6vw,56px)] leading-[1.25] tracking-[-0.025em] decoration-1 underline-offset-[0.18em]"
+              >
+                {links.email}
+              </a>
+              <CopyEmail email={links.email} />
             </div>
-            <nav aria-label="Profiles" className="flex flex-col">
-              <h2 className="pb-1 text-muted">Profiles</h2>
-              {PROFILES.map(({ label, href }) => (
-                <a key={label} href={href} target="_blank" rel="me noopener noreferrer" className="link py-2">
-                  {label}
-                </a>
-              ))}
-              <Link href="/gallery/" className="link py-2">
-                Photos
-              </Link>
-            </nav>
           </div>
-        </div>
+          <nav aria-label="Profiles" className="pb-16 md:border-t md:border-rule md:pt-8">
+            <ul className="grid max-md:border-b max-md:border-rule md:grid-cols-5">
+              {PROFILES.map(({ label, detail, href }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="me noopener noreferrer" className={ROW}>
+                    <Entry label={label} detail={detail} />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <Link href="/gallery/" className={ROW}>
+                  <Entry label="Photos" detail="Security events" />
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </Section>
       </div>
       <Horizon />
     </footer>

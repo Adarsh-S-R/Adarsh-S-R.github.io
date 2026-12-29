@@ -64,7 +64,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
                 className="group flex min-h-11 flex-1 items-center"
               >
                 <span
-                  className={`block h-[3px] w-full transition-colors ${
+                  className={`block h-[3px] w-full origin-center transition duration-300 group-hover:scale-y-200 group-active:scale-y-200 ${
                     i === index ? "bg-accent" : "bg-dot group-hover:bg-muted"
                   }`}
                 />

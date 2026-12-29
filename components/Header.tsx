@@ -78,15 +78,15 @@ export function Header() {
                     <Link
                       href={`/#${section}`}
                       aria-current={active ? "location" : undefined}
-                      className={`relative flex h-11 items-center transition-colors hover:text-ink ${
+                      className={`group relative flex h-11 items-center transition-colors hover:text-ink ${
                         active ? "text-ink" : "text-muted"
                       }`}
                     >
                       {label}
                       <span
                         aria-hidden
-                        className={`absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-accent transition-opacity ${
-                          active ? "opacity-100" : "opacity-0"
+                        className={`absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 rounded-full transition duration-300 ${
+                          active ? "bg-accent" : "scale-0 bg-muted group-hover:scale-100"
                         }`}
                       />
                     </Link>
@@ -99,7 +99,7 @@ export function Header() {
             href={links.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 hidden h-9 items-center border border-ink px-4 text-base transition-colors hover:bg-ink hover:text-ground md:flex"
+            className="dither ml-2 hidden h-9 items-center border border-ink px-4 text-base md:flex"
           >
             Resume
           </a>
@@ -110,7 +110,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="menu"
             onClick={() => setOpen(!open)}
-            className="ml-2 flex h-11 items-center md:hidden"
+            className="press ml-2 flex h-11 items-center md:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -126,7 +126,11 @@ export function Header() {
         <ul className="page flex flex-col pt-2 pb-8">
           {navigation.map(({ label, section }) => (
             <li key={section} className="border-b border-rule">
-              <Link href={`/#${section}`} onClick={close} className="title flex min-h-16 items-center">
+              <Link
+                href={`/#${section}`}
+                onClick={close}
+                className="title flex min-h-16 items-center transition-[padding,color] active:pl-3 active:text-accent"
+              >
                 {label}
               </Link>
             </li>
@@ -137,7 +141,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={close}
-              className="title flex min-h-16 items-center"
+              className="title flex min-h-16 items-center transition-[padding,color] active:pl-3 active:text-accent"
             >
               Resume
             </a>

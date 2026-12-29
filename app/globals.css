@@ -45,9 +45,17 @@
   --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
+/* Registered so the dots in a dithered fill can grow smoothly. */
+@property --fill {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -0.5px;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -57,6 +65,11 @@
     line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   button:not(:disabled) {
@@ -82,6 +95,7 @@
     *::before,
     *::after {
       transition-duration: 0.01ms !important;
+      animation: none !important;
     }
   }
 }
@@ -94,16 +108,79 @@
     padding-inline: 28px;
   }
 
+  /* An accent line draws over the resting underline. */
   .link {
-    text-decoration: underline;
-    text-decoration-color: var(--underline);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-    transition: text-decoration-color 0.2s;
+    padding-bottom: 3px;
+    background-image:
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--underline), var(--underline));
+    background-repeat: no-repeat;
+    background-position: 0 calc(100% - var(--lift, 0px));
+    background-size:
+      0 1px,
+      100% 1px;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .link:hover {
-    text-decoration-color: var(--accent);
+  .link:active,
+  a:active > .link {
+    background-size: 100% 1px;
+  }
+
+  @media (hover: hover) {
+    .link:hover,
+    a:hover > .link {
+      background-size: 100% 1px;
+    }
+  }
+
+  /* Fills with growing dots until they meet. */
+  .dither {
+    background-image: radial-gradient(circle, var(--ink) var(--fill), transparent calc(var(--fill) + 0.5px));
+    background-size: 6px 6px;
+    background-position: center;
+    transition:
+      --fill 0.35s ease-out,
+      color 0.2s 0.08s;
+  }
+
+  .dither:active {
+    --fill: 4.6px;
+    color: var(--ground);
+  }
+
+  @media (hover: hover) {
+    .dither:hover {
+      --fill: 4.6px;
+      color: var(--ground);
+    }
+  }
+
+  .press {
+    transition:
+      scale 0.15s,
+      color 0.2s;
+  }
+
+  .press:active {
+    scale: 0.95;
+  }
+
+  .ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 0.6s ease-out backwards;
+  }
+
+  @keyframes ripple {
+    35% {
+      transform: scale(1.65);
+    }
+  }
+
+  @keyframes signal {
+    to {
+      background-position-x: 8px;
+    }
   }
 
   .display {
@@ -121,6 +198,12 @@
     line-height: 1.16;
     letter-spacing: -0.018em;
     text-wrap: balance;
+  }
+
+  @media (hover: hover) {
+    .group:hover .dotted-line {
+      animation: signal 0.5s linear infinite;
+    }
   }
 
   .dotted-line {

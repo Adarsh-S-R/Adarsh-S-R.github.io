@@ -11,10 +11,20 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Switch between light and dark theme"
-      className="inline-flex size-11 md:-mr-3 items-center justify-center text-muted transition-colors hover:text-ink"
+      className="press group inline-flex size-11 items-center justify-center text-muted hover:text-ink md:-mr-3"
     >
-      <Moon aria-hidden size={18} strokeWidth={1.6} className="dark:hidden" />
-      <Sun aria-hidden size={18} strokeWidth={1.6} className="hidden dark:block" />
+      <Moon
+        aria-hidden
+        size={18}
+        strokeWidth={1.6}
+        className="transition-transform duration-300 group-hover:-rotate-20 dark:hidden"
+      />
+      <Sun
+        aria-hidden
+        size={18}
+        strokeWidth={1.6}
+        className="hidden transition-transform duration-300 group-hover:rotate-45 dark:block"
+      />
     </button>
   );
 }

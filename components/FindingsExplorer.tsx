@@ -77,10 +77,16 @@ export function FindingsExplorer() {
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setIndex(i);
             }}
-            className={`py-2.5 text-left font-serif text-[clamp(27px,3vw,36px)] leading-[1.2] tracking-[-0.02em] transition-colors ${
-              i === index ? "text-ink" : "text-muted"
+            className={`relative py-2.5 text-left font-serif text-[clamp(27px,3vw,36px)] leading-[1.2] tracking-[-0.02em] transition duration-300 ${
+              i === index ? "translate-x-6 text-ink" : "text-muted active:text-ink"
             }`}
           >
+            <span
+              aria-hidden
+              className={`absolute top-1/2 -left-6 size-2.5 -translate-y-1/2 rounded-full bg-accent transition duration-300 ${
+                i === index ? "" : "scale-0"
+              }`}
+            />
             {title}
           </button>
         ))}

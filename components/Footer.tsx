@@ -12,13 +12,13 @@ const PROFILES = [
 ];
 
 const ROW =
-  "group flex min-h-14 items-center justify-between gap-4 border-t border-rule md:flex-col md:items-start md:justify-start md:gap-0.5 md:border-t-0";
+  "group flex min-h-14 items-center justify-between gap-4 border-t border-rule transition-[padding] max-md:active:pl-3 md:flex-col md:items-start md:justify-start md:gap-0.5 md:border-t-0";
 
 function Entry({ label, detail }: { label: string; detail: string }) {
   return (
     <>
-      <span className="font-medium transition-colors group-hover:text-accent">{label}</span>
-      <span className="text-base text-muted">{detail}</span>
+      <span className="font-medium transition-colors group-hover:text-accent group-active:text-accent">{label}</span>
+      <span className="text-base text-muted transition-colors group-hover:text-ink">{detail}</span>
     </>
   );
 }
@@ -33,7 +33,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-9 gap-y-3">
               <a
                 href={`mailto:${links.email}`}
-                className="link font-serif text-[clamp(26px,4.6vw,56px)] leading-[1.25] tracking-[-0.025em] decoration-1 underline-offset-[0.18em]"
+                className="link font-serif text-[clamp(26px,4.6vw,56px)] leading-[1.25] tracking-[-0.025em] [--lift:0.17em]"
               >
                 {links.email}
               </a>

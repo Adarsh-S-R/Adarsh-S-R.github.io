@@ -27,7 +27,7 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex min-h-11 items-center gap-2 text-muted transition-colors hover:text-ink"
+      className="press inline-flex min-h-11 items-center gap-2 text-muted hover:text-ink"
     >
       <Icon aria-hidden size={17} strokeWidth={1.6} className={copied ? "text-accent" : ""} />
       <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>

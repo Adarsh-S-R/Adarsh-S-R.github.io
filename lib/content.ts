@@ -192,13 +192,13 @@ export const skills: readonly Skill[] = [
   },
 ];
 
+export const topOnePercent = ["CTFtime India, with TRIADA", "TryHackMe"] as const;
+
 export const placings = [
-  { rank: "Top 1%", event: "in India on CTFtime, with TRIADA" },
-  { rank: "Top 1%", event: "on TryHackMe" },
-  { rank: "2nd", event: "Threat Hunting Village CTF, Seasides Goa, 2025" },
-  { rank: "3rd", event: "Seasides Offline CTF, 2026" },
-  { rank: "3rd", event: "B5CTF, BSides Bangalore" },
-  { rank: "5th", event: "bi0s CTF" },
+  { rank: "2nd", event: "Threat Hunting Village CTF", place: "Seasides Goa, 2025" },
+  { rank: "3rd", event: "Seasides Offline CTF", place: "2026" },
+  { rank: "3rd", event: "B5CTF", place: "BSides Bangalore" },
+  { rank: "5th", event: "bi0s CTF", place: "" },
 ] as const;
 
 export const credentials = [

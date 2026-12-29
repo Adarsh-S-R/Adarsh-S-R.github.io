@@ -1,4 +1,4 @@
-import { credentials, links, placings, projects, skills } from "./content";
+import { credentials, links, placings, projects, skills, topOnePercent } from "./content";
 import { eventPhotos, photoUrl, portrait, type Photo } from "./photos";
 import { absolute, cve, site } from "./site";
 
@@ -37,7 +37,10 @@ const person = {
     credentialCategory: "certification",
     recognizedBy: { "@type": "Organization", name: issuer },
   })),
-  award: placings.map(({ rank, event }) => `${rank}, ${event}`),
+  award: [
+    ...topOnePercent.map((where) => `Top 1%, ${where}`),
+    ...placings.map(({ rank, event, place }) => [rank, event, place].filter(Boolean).join(", ")),
+  ],
   knowsAbout: [
     "Penetration testing",
     "Application security",

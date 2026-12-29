@@ -1,4 +1,4 @@
-import { credentials, links, placings, projects, skills, topOnePercent } from "./content";
+import { credentials, expertise, links, placings, projects, topOnePercent } from "./content";
 import { eventPhotos, photoUrl, portrait, type Photo } from "./photos";
 import { absolute, cve, site } from "./site";
 
@@ -46,7 +46,7 @@ const person = {
     "Application security",
     "Vulnerability research",
     "Active Directory security",
-    ...skills.slice(0, 4).map(({ area }) => `${area} security testing`),
+    ...expertise.slice(0, 4).map(({ area }) => `${area} security testing`),
   ],
   subjectOf: { "@type": "CreativeWork", name: `${cve.id} security advisory`, url: cve.advisory },
   sameAs: [links.linkedin, links.github, links.x],

@@ -157,38 +157,49 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export type Skill = { area: string; drawing: SurfaceDrawing; alt: string; tools: readonly string[] };
+export type Expertise = {
+  area: string;
+  drawing: SurfaceDrawing;
+  alt: string;
+  skills: readonly string[];
+  tools: string;
+};
 
-export const skills: readonly Skill[] = [
+export const expertise: readonly Expertise[] = [
   {
     area: "Web and API",
     drawing: "web",
     alt: "A browser window",
-    tools: ["Burp Suite", "Postman", "sqlmap", "ffuf"],
+    skills: ["Access control", "Authentication, OAuth", "Business logic", "Injection and XSS"],
+    tools: "Burp Suite, ffuf, sqlmap",
   },
   {
     area: "Mobile",
     drawing: "mobile",
     alt: "A phone",
-    tools: ["Frida", "Objection", "MobSF", "jadx", "apktool"],
+    skills: ["Android and iOS apps", "Runtime analysis", "TLS pinning bypass", "WebView security"],
+    tools: "Frida, Objection, MobSF",
   },
   {
     area: "Windows thick client",
     drawing: "desktop",
     alt: "A desktop computer",
-    tools: ["Ghidra", "Wireshark", "Burp Suite"],
+    skills: ["Reverse engineering", "Local service testing", "File access controls", "Licence enforcement"],
+    tools: "Ghidra",
   },
   {
     area: "Network and AD",
     drawing: "network",
     alt: "A hub connected to six hosts",
-    tools: ["Nmap", "Metasploit", "KeylineAD"],
+    skills: ["AD attack paths", "Kerberos delegation", "SMB relay exposure", "Service exposure"],
+    tools: "Nmap, Nessus, KeylineAD",
   },
   {
     area: "Development",
     drawing: "code",
     alt: "A terminal",
-    tools: ["Go", "TypeScript", "Python", "Next.js", "Docker"],
+    skills: ["Security tooling", "Test automation", "Web platforms", "Data pipelines"],
+    tools: "Go, Python, TypeScript",
   },
 ];
 

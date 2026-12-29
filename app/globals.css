@@ -172,28 +172,6 @@
     scale: 0.95;
   }
 
-  .ripple {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ripple 0.6s ease-out backwards;
-  }
-
-  @keyframes ripple {
-    35% {
-      transform: scale(1.65);
-    }
-  }
-
-  .climb {
-    animation: climb 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-
-  @keyframes climb {
-    from {
-      transform: translateY(var(--from));
-    }
-  }
-
   @keyframes signal {
     to {
       background-position-x: 8px;

@@ -6,7 +6,7 @@ export function Hero() {
     <section aria-label="Introduction">
       <HeroStage>
         <div className="flex max-w-175 flex-1 basis-130 flex-col gap-5">
-          <h1 className="display text-balance">Penetration testing for applications and networks.</h1>
+          <h1 className="display text-balance">I test software and networks for security flaws.</h1>
           <div className="flex items-center gap-5.5">
             <Portrait />
             <p className="max-w-[50ch] text-lg/[1.55] text-soft">

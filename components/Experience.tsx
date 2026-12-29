@@ -5,8 +5,8 @@ export function Experience() {
   return (
     <Section id="experience" title="Experience">
       <p className="max-w-[27em] font-serif text-[clamp(26px,3vw,36px)] leading-[1.28] tracking-[-0.018em] text-pretty">
-        I have reported <strong className="font-medium text-accent">more than 380 findings</strong> across 22 client
-        engagements, in web, API, mobile and internal networks.
+        <strong className="font-medium text-accent">More than 380 findings</strong> reported across 22 client engagements, covering web, API,
+        mobile and internal networks.
       </p>
       <ol className="grid gap-y-11 pt-3 sm:grid-cols-2 lg:grid-cols-4">
         {experience.map(({ role, date, text }, i) => (

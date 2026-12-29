@@ -35,9 +35,9 @@ export function Research() {
           title="Zetozone Technologies"
           meta="Critical, responsible disclosure, December 2026"
         >
-          I found <Key>unauthenticated RCE</Key>, <Key>arbitrary file read and write</Key>, and{" "}
-          <Key>licence forgery</Key> in the company’s business software. Its team validated the reports and thanked me
-          with a signed letter.
+          Reported <Key>unauthenticated RCE</Key>, <Key>arbitrary file read and write</Key>, and{" "}
+          <Key>licence forgery</Key> in the company’s business software. The vendor validated the reports and issued a
+          signed letter of acknowledgment.
         </Entry>
         <Entry
           drawing="growth"
@@ -50,8 +50,8 @@ export function Research() {
             </ExternalLink>
           }
         >
-          I found an <Key>unauthenticated denial of service</Key> in Outline, a team wiki. One long search through a
-          public link could <Key>stall the whole server</Key>. It was fixed in version 1.14.0.
+          <Key>Unauthenticated denial of service</Key> in Outline, a team knowledge base. A single long search query on a
+          public link could <Key>stall the entire server</Key>. Fixed in version 1.14.0.
         </Entry>
       </div>
     </Section>

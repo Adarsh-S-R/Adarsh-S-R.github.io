@@ -34,7 +34,7 @@ export default function Gallery() {
         <div className="flex flex-col gap-5">
           <h1 className="display">Photos of Adarsh SR</h1>
           <p className="max-w-[44ch] text-lg/[1.55] text-soft">
-            At the CTFs I play and run, and the conferences I help organise.
+            Security conferences, CTF competitions and community events.
           </p>
         </div>
         <figure className="flex flex-col gap-3">

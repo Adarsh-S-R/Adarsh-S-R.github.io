@@ -4,7 +4,7 @@ import { skills } from "@/lib/content";
 
 export function Skills() {
   return (
-    <Section id="skills" title="What I work with">
+    <Section id="skills" title="Skills and tools">
       {/* No gap between the columns: the line in each drawing runs on into the next. */}
       <ul className="grid gap-y-11 md:max-lg:grid-cols-2 lg:grid-cols-5">
         {skills.map(({ area, drawing, alt, tools }) => (

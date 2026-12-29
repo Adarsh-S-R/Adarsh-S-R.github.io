@@ -15,22 +15,22 @@ export function Footer() {
       <div className="page">
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-8 border-t border-rule pt-12 pb-14 text-base">
           <div className="flex flex-col gap-1">
-            <h2 className="text-muted">Get in touch</h2>
+            <h2 className="text-muted">Contact</h2>
             <a href={`mailto:${links.email}`} className="link py-2">
               {links.email}
             </a>
           </div>
           <div className="flex flex-wrap gap-x-16 gap-y-8">
             <div className="flex flex-col gap-1">
-              <h2 className="text-muted">Now</h2>
+              <h2 className="text-muted">Current role</h2>
               <p className="py-2">
                 Security Consultant
                 <br />
                 Bangalore, India
               </p>
             </div>
-            <nav aria-label="Elsewhere" className="flex flex-col">
-              <h2 className="pb-1 text-muted">Elsewhere</h2>
+            <nav aria-label="Profiles" className="flex flex-col">
+              <h2 className="pb-1 text-muted">Profiles</h2>
               {PROFILES.map(({ label, href }) => (
                 <a key={label} href={href} target="_blank" rel="me noopener noreferrer" className="link py-2">
                   {label}

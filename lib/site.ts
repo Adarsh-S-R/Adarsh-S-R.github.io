@@ -3,7 +3,7 @@ export const site = {
   name: "Adarsh SR",
   title: "Adarsh SR | Security Consultant and Penetration Tester",
   description:
-    "Adarsh SR is a security consultant in Bangalore, India. He tests web, API, mobile and Windows apps, found CVE-2026-158807, and founded the CTF team TRIADA.",
+    "Adarsh SR is a security consultant and penetration tester in Bangalore, India. He reported CVE-2026-158807 and founded the CTF team TRIADA.",
 } as const;
 
 export const absolute = (path: string) => new URL(path, site.url).href;

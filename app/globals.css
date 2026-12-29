@@ -72,6 +72,13 @@
     touch-action: manipulation;
   }
 
+  /* The page stays put behind the open phone menu. */
+  @media (width < 48rem) {
+    body:has(#menu:not([hidden])) {
+      overflow: hidden;
+    }
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }

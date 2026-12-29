@@ -179,7 +179,7 @@ export const skills: readonly Skill[] = [
     tools: ["Ghidra", "Wireshark", "Burp Suite"],
   },
   {
-    area: "Network and Active Directory",
+    area: "Network and AD",
     drawing: "network",
     alt: "A hub connected to six hosts",
     tools: ["Nmap", "Metasploit", "KeylineAD"],

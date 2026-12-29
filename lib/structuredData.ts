@@ -45,6 +45,7 @@ const person = {
     "Penetration testing",
     "Application security",
     "Vulnerability research",
+    "Active Directory security",
     ...skills.slice(0, 4).map(({ area }) => `${area} security testing`),
   ],
   subjectOf: { "@type": "CreativeWork", name: `${cve.id} security advisory`, url: cve.advisory },

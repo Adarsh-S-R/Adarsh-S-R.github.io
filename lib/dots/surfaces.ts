@@ -12,21 +12,21 @@ const WIRE = 25;
 /** Dot size inside a surface, 0 where it is hollow, or null outside it. */
 type Shape = (x: number, y: number, seconds: number) => number | null;
 
-const surface = (order: number, shape: Shape): Drawing => ({
-  rest: 1.3,
+/** Places a shape against the left edge, so it lines up with the text below it. */
+const surface = (order: number, [left, right]: readonly [number, number], shape: Shape): Drawing => ({
+  rest: 0.6,
   plot(x, y, t) {
     const since = wrap(t - order * CROSSING, COUNT * CROSSING);
     const head = (since / CROSSING) * 84;
-    const lit = head > 34 && head < 118;
-    const size = shape(x, y, t);
-    if (size !== null) return lit ? -size : size;
-    if (Math.abs(y - WIRE) > 0.5) return 0;
+    const size = shape(x + left, y, t);
+    if (size !== null) return head < right - left + 34 ? -size : size;
+    if (Math.abs(y - WIRE) > 0.5 || x < right - left) return 0;
     if (x <= head && x > head - 34) return -0.95;
     return x % 3 === 0 ? 0.42 : 0;
   },
 });
 
-const web = surface(0, (x, y) => {
+const web = surface(0, [13, 70], (x, y) => {
   if (!inside(x, y, 13, 6, 70, 44)) return null;
   if (onFrame(x, y, 13, 6, 70, 44, 1.6)) return 0.9;
   if (y < 14) return [19, 24, 29].some((cx) => distance(x, y, cx, 11) < 1.5) ? 0.8 : 0;
@@ -41,7 +41,7 @@ const web = surface(0, (x, y) => {
   return strokes.some(([a, b]) => toSegment(x, y, a, b) < 1.1) ? 0.95 : 0;
 });
 
-const mobile = surface(1, (x, y) => {
+const mobile = surface(1, [29, 54], (x, y) => {
   if (!inside(x, y, 29, 2, 54, 47)) return null;
   if (onFrame(x, y, 29, 2, 54, 47, 1.6)) return 0.9;
   if (inside(x, y, 38, 6, 45, 6)) return 0.7;
@@ -52,7 +52,7 @@ const mobile = surface(1, (x, y) => {
   return icon && x - 34 - column * 6 < 4 && y - 12 - row * 7 < 4 ? 0.62 : 0;
 });
 
-const desktop = surface(2, (x, y) => {
+const desktop = surface(2, [12, 71], (x, y) => {
   if (inside(x, y, 38, 38, 45, 43)) return 0.6;
   if (inside(x, y, 28, 44, 55, 45)) return 0.9;
   if (!inside(x, y, 12, 5, 71, 37)) return null;
@@ -73,7 +73,7 @@ const HOSTS: Point[] = [
   [60, 41],
 ];
 
-const network = surface(3, (x, y) => {
+const network = surface(3, [15, 69], (x, y) => {
   if (distance(x, y, HUB[0], HUB[1]) < 6.4) return 0.95;
   if (HOSTS.some((host) => distance(x, y, host[0], host[1]) < 3.7)) return 0.9;
   if (HOSTS.some((host) => toSegment(x, y, HUB, host) < 0.7)) return 0.4;
@@ -86,7 +86,7 @@ const CODE_LINES = [
   [27, 45],
 ] as const;
 
-const code = surface(4, (x, y, t) => {
+const code = surface(4, [13, 70], (x, y, t) => {
   if (!inside(x, y, 13, 6, 70, 44)) return null;
   if (onFrame(x, y, 13, 6, 70, 44, 1.6) || y < 11) return 0.9;
   const line = CODE_LINES.findIndex((_, i) => y === 16 + i * 5 || y === 17 + i * 5);

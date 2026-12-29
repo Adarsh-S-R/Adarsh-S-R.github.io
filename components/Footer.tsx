@@ -33,9 +33,9 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-9 gap-y-3">
               <a
                 href={`mailto:${links.email}`}
-                className="link font-serif text-[clamp(26px,4.6vw,56px)] leading-[1.25] tracking-[-0.025em] [--lift:0.17em]"
+                className="flex min-h-11 items-center font-serif text-[clamp(26px,4.6vw,56px)] leading-[1.25] tracking-[-0.025em]"
               >
-                {links.email}
+                <span className="link [--lift:0.17em]">{links.email}</span>
               </a>
               <CopyEmail email={links.email} />
             </div>

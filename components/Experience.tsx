@@ -15,7 +15,7 @@ export function Experience() {
               <span
                 className={`flex-none rounded-full transition duration-300 group-hover:scale-130 group-hover:bg-accent ${i === 0 ? "size-4 bg-accent" : "size-[11px] bg-ink"}`}
               />
-              {i < experience.length - 1 && <span className="dotted-line mx-2 flex-1" />}
+              {i < experience.length - 1 && <span className="dotted-line mx-2 flex-1 max-lg:hidden" />}
             </div>
             <h3 className="title text-[25px]">{role}</h3>
             <p className="text-base text-muted">{date}</p>

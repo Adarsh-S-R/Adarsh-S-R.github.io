@@ -7,8 +7,8 @@ export default function NotFound() {
   return (
     <div className="flex flex-col items-start gap-5 pt-16 pb-10">
       <h1 className="display">Page not found</h1>
-      <Link href="/" className="link">
-        Return to the home page
+      <Link href="/" className="flex min-h-11 items-center">
+        <span className="link">Return to the home page</span>
       </Link>
     </div>
   );

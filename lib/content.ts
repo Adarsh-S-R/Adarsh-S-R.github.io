@@ -1,4 +1,5 @@
 import type { FindingDrawing } from "./dots/findings";
+import type { SurfaceDrawing } from "./dots/surfaces";
 import type { WorkDrawing } from "./dots/work";
 
 export const links = {
@@ -156,13 +157,40 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export const skills = [
-  { area: "Web and API", tools: "Burp Suite, Postman, sqlmap, ffuf" },
-  { area: "Mobile", tools: "Frida, Objection, MobSF, jadx, apktool" },
-  { area: "Windows thick client", tools: "Ghidra, Wireshark, Burp Suite" },
-  { area: "Network and Active Directory", tools: "Nmap, Metasploit, KeylineAD" },
-  { area: "Building", tools: "Go, TypeScript, Python, Next.js, Docker" },
-] as const;
+export type Skill = { area: string; drawing: SurfaceDrawing; alt: string; tools: readonly string[] };
+
+export const skills: readonly Skill[] = [
+  {
+    area: "Web and API",
+    drawing: "web",
+    alt: "A browser window",
+    tools: ["Burp Suite", "Postman", "sqlmap", "ffuf"],
+  },
+  {
+    area: "Mobile",
+    drawing: "mobile",
+    alt: "A phone",
+    tools: ["Frida", "Objection", "MobSF", "jadx", "apktool"],
+  },
+  {
+    area: "Windows thick client",
+    drawing: "desktop",
+    alt: "A desktop computer",
+    tools: ["Ghidra", "Wireshark", "Burp Suite"],
+  },
+  {
+    area: "Network and Active Directory",
+    drawing: "network",
+    alt: "A hub connected to six hosts",
+    tools: ["Nmap", "Metasploit", "KeylineAD"],
+  },
+  {
+    area: "Building",
+    drawing: "code",
+    alt: "A terminal",
+    tools: ["Go", "TypeScript", "Python", "Next.js", "Docker"],
+  },
+];
 
 export const placings = [
   { rank: "Top 1%", event: "in India on CTFtime, with TRIADA" },

@@ -10,7 +10,8 @@ export const absolute = (path: string) => new URL(path, site.url).href;
 
 export const cve = {
   id: "CVE-2026-158807",
-  advisory: "https://github.com/outline/outline/security/advisories/GHSA-c38r-4mp7-vj9v",
+  record: "https://www.cve.org/CVERecord?id=CVE-2026-158807",
+  nvd: "https://nvd.nist.gov/vuln/detail/CVE-2026-158807",
 } as const;
 
 export const shareImage = {

@@ -48,7 +48,7 @@ const person = {
     "Active Directory security",
     ...expertise.slice(0, 4).map(({ area }) => `${area} security testing`),
   ],
-  subjectOf: { "@type": "CreativeWork", name: `${cve.id} security advisory`, url: cve.advisory },
+  subjectOf: { "@type": "CreativeWork", name: cve.id, url: cve.record, sameAs: cve.nvd },
   sameAs: [links.linkedin, links.github, links.x],
 };
 

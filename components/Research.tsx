@@ -45,9 +45,14 @@ export function Research() {
           title={cve.id}
           meta="High, CVSS 4.0 score 8.7"
           link={
-            <ExternalLink href={cve.advisory} context={cve.id}>
-              Read the advisory
-            </ExternalLink>
+            <div className="flex flex-wrap gap-x-6">
+              <ExternalLink href={cve.record} context={cve.id}>
+                CVE record
+              </ExternalLink>
+              <ExternalLink href={cve.nvd} context={cve.id}>
+                NVD entry
+              </ExternalLink>
+            </div>
           }
         >
           <Key>Unauthenticated denial of service</Key> in Outline, a team knowledge base. A single long search query on a

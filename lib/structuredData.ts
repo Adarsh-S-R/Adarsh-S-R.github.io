@@ -95,7 +95,7 @@ export const homeGraph = {
       "@type": "CreativeWork",
       name,
       description: text,
-      url: link.href,
+      ...(link && { url: link.href }),
       author: { "@id": id("person") },
     })),
   ],

@@ -21,9 +21,11 @@ export function Projects() {
                 <h3 className={`title ${featured ? "text-[34px]" : "text-2xl"}`}>{name}</h3>
                 <p className="text-soft">{text}</p>
                 <p className="text-base text-muted">{stack}</p>
-                <ExternalLink href={link.href} context={name}>
-                  {link.label}
-                </ExternalLink>
+                {link && (
+                  <ExternalLink href={link.href} context={name}>
+                    {link.label}
+                  </ExternalLink>
+                )}
               </div>
             </article>
           );

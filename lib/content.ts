@@ -46,7 +46,7 @@ export const experience = [
   {
     role: "Security Analyst Intern",
     date: "Feb to Jul 2026",
-    text: "Penetration testing on client engagements, followed by a full-time role.",
+    text: "Penetration testing on client engagements, followed by a full‑time role.",
   },
   {
     role: "Core team, VULNCON",
@@ -113,7 +113,8 @@ export type Project = {
   alt: string;
   text: string;
   stack: string;
-  link: { label: string; href: string };
+  /** Left out while the repository is private. */
+  link?: { label: string; href: string };
 };
 
 export const projects: readonly Project[] = [
@@ -147,7 +148,6 @@ export const projects: readonly Project[] = [
     alt: "A countdown clock beside four answers, one chosen, drawn in dots",
     text: "Online quiz platform with question order, timing and grading enforced on the server.",
     stack: "Next.js, Prisma, PostgreSQL",
-    link: { label: "View repo", href: "https://github.com/Team-Triada/proct" },
   },
   {
     name: "TRIADA Labs",
@@ -155,7 +155,6 @@ export const projects: readonly Project[] = [
     alt: "A red flag waving on a pole, drawn in dots",
     text: "CTF platform with team management, dynamic scoring and a live scoreboard.",
     stack: "React, Express, MariaDB",
-    link: { label: "View repo", href: "https://github.com/Team-Triada/triada-labs" },
   },
 ];
 
@@ -208,14 +207,14 @@ export const expertise: readonly Expertise[] = [
 export const topOnePercent = ["CTFtime India, with TRIADA", "TryHackMe"] as const;
 
 export const placings = [
-  { position: 2, rank: "2nd", event: "Threat Hunting Village CTF", place: "Seasides Goa, 2025" },
-  { position: 3, rank: "3rd", event: "Seasides Offline CTF", place: "2026" },
-  { position: 3, rank: "3rd", event: "B5CTF", place: "BSides Bangalore" },
-  { position: 5, rank: "5th", event: "bi0s CTF", place: "" },
+  { rank: "2nd", event: "Threat Hunting Village CTF", place: "Seasides Goa, 2025" },
+  { rank: "3rd", event: "Seasides Offline CTF", place: "2026" },
+  { rank: "3rd", event: "B5CTF", place: "BSides Bangalore" },
+  { rank: "5th", event: "bi0s CTF", place: "" },
 ] as const;
 
 export const credentials = [
-  { name: "Certified API Security Analyst (CASA)", issuer: "APIsec University" },
+  { name: "Certified API Security Analyst", issuer: "APIsec University" },
   { name: "Exposure Management Expert", issuer: "XM Cyber" },
   { name: "BCA, Cybersecurity and Digital Forensics", issuer: "Yenepoya University, 2023 to 2026" },
 ] as const;

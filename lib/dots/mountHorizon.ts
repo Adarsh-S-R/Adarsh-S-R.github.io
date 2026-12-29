@@ -48,7 +48,7 @@ export function mountHorizon(canvas: HTMLCanvasElement, word: string) {
 
   const stage = createStage({
     canvas,
-    interval: 45,
+    interval: () => 45,
     onResize: layout,
     draw(now, still) {
       const context = canvas.getContext("2d");

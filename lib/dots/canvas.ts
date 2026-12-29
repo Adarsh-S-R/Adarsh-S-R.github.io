@@ -31,8 +31,8 @@ export function addDot(path: Path2D, x: number, y: number, radius: number) {
 
 type StageOptions = {
   canvas: HTMLCanvasElement;
-  /** Shortest gap between frames, in milliseconds. */
-  interval: number;
+  /** Shortest gap to the next frame, in milliseconds. */
+  interval: () => number;
   /** Draws one frame. `still` is true when motion is reduced. */
   draw: (now: number, still: boolean) => void;
   /** Runs on the first draw and after each change of size. */
@@ -53,7 +53,7 @@ export function createStage({ canvas, interval, draw, onResize }: StageOptions) 
     if (canvas.clientWidth) draw(performance.now(), reduced.matches);
   };
   const tick = (now: number) => {
-    if (now - last >= interval) {
+    if (now - last >= interval()) {
       last = now;
       paint();
     }

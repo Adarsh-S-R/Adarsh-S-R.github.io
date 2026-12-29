@@ -1,34 +1,29 @@
 import { OneInHundred } from "@/components/OneInHundred";
+import { Placing } from "@/components/Placing";
 import { Section } from "@/components/Section";
 import { credentials, placings, topOnePercent } from "@/lib/content";
 
 export function Recognition() {
   return (
     <Section id="recognition" title="Recognition">
-      <div className="grid items-center gap-x-20 gap-y-16 lg:grid-cols-[1.15fr_1fr]">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-11">
-          <div className="w-56 flex-none sm:w-68">
-            <OneInHundred />
-          </div>
-          <div className="flex flex-col gap-4">
-            <h3 className="font-serif text-[64px] leading-none tracking-[-0.035em] whitespace-nowrap">Top 1%</h3>
-            <ul className="flex flex-col gap-1 text-soft">
-              {topOnePercent.map((where) => (
-                <li key={where}>{where}</li>
-              ))}
-            </ul>
-          </div>
+      <div className="grid items-center gap-x-12 gap-y-10 pt-4 lg:grid-cols-2">
+        <div className="flex flex-col gap-5">
+          <h3 className="font-serif text-[clamp(64px,7.5vw,92px)] leading-none tracking-[-0.04em] whitespace-nowrap">
+            Top 1%
+          </h3>
+          <ul className="flex flex-wrap gap-x-8 gap-y-1 text-soft">
+            {topOnePercent.map((where) => (
+              <li key={where}>{where}</li>
+            ))}
+          </ul>
         </div>
-        <ul className="grid grid-cols-2 gap-x-8 gap-y-11">
-          {placings.map(({ rank, event, place }) => (
-            <li key={event}>
-              <p className="font-serif text-[44px] leading-none tracking-[-0.025em]">{rank}</p>
-              <p className="pt-3 font-medium">{event}</p>
-              {place && <p className="text-base text-muted">{place}</p>}
-            </li>
-          ))}
-        </ul>
+        <OneInHundred />
       </div>
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-12 pt-6 sm:gap-x-12 lg:grid-cols-4">
+        {placings.map((placing) => (
+          <Placing key={placing.event} {...placing} />
+        ))}
+      </ul>
       <ul className="grid gap-x-12 gap-y-6 border-t border-rule pt-10 md:grid-cols-3">
         {credentials.map(({ name, issuer }) => (
           <li key={name}>

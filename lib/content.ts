@@ -208,10 +208,10 @@ export const expertise: readonly Expertise[] = [
 export const topOnePercent = ["CTFtime India, with TRIADA", "TryHackMe"] as const;
 
 export const placings = [
-  { rank: "2nd", event: "Threat Hunting Village CTF", place: "Seasides Goa, 2025" },
-  { rank: "3rd", event: "Seasides Offline CTF", place: "2026" },
-  { rank: "3rd", event: "B5CTF", place: "BSides Bangalore" },
-  { rank: "5th", event: "bi0s CTF", place: "" },
+  { position: 2, rank: "2nd", event: "Threat Hunting Village CTF", place: "Seasides Goa, 2025" },
+  { position: 3, rank: "3rd", event: "Seasides Offline CTF", place: "2026" },
+  { position: 3, rank: "3rd", event: "B5CTF", place: "BSides Bangalore" },
+  { position: 5, rank: "5th", event: "bi0s CTF", place: "" },
 ] as const;
 
 export const credentials = [

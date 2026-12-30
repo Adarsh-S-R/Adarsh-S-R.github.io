@@ -18,5 +18,5 @@ export const shareImage = {
   url: "/adarsh-sr-security-consultant.png",
   width: 1200,
   height: 630,
-  alt: "Adarsh SR, security consultant and penetration tester in Bangalore, beside a network drawn in dots",
+  alt: "Adarsh SR, security consultant and penetration tester, beside a grid of dots with one in red",
 } as const;

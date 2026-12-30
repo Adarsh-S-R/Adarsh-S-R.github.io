@@ -66,7 +66,7 @@ export function Research() {
             </div>
           }
         >
-          <Key>Unauthenticated denial of service</Key> in Outline, a team knowledge base. A single long search query on a
+          <Key>Unauthenticated denial of service</Key> in Outline, a team knowledge base. A few long search queries on a
           public link could <Key>stall the entire server</Key>. Fixed in version 1.14.0.
         </Entry>
       </div>

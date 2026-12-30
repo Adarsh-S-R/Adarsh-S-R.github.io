@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { DotDrawing } from "@/components/DotDrawing";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -52,6 +53,10 @@ export function Research() {
           meta="High, CVSS 4.0 score 8.7"
           link={
             <div className="flex flex-wrap gap-x-6">
+              <Link href={cve.page} className="py-2">
+                <span className="link">How it works</span>
+                <span className="sr-only">: {cve.id}</span>
+              </Link>
               <ExternalLink href={cve.record} context={cve.id}>
                 CVE record
               </ExternalLink>

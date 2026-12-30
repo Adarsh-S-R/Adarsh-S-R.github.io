@@ -1,6 +1,6 @@
 import { credentials, expertise, links, placings, projects, topOnePercent } from "./content";
 import { eventPhotos, photoUrl, portrait, type Photo } from "./photos";
-import { absolute, cve, site } from "./site";
+import { absolute, cve, shareImage, site } from "./site";
 
 const home = absolute("/");
 const id = (name: string) => `${home}#${name}`;
@@ -48,8 +48,8 @@ const person = {
     "Active Directory security",
     ...expertise.slice(0, 4).map(({ area }) => `${area} security testing`),
   ],
-  subjectOf: { "@type": "CreativeWork", name: cve.id, url: cve.record, sameAs: cve.nvd },
-  sameAs: [links.linkedin, links.github, links.x],
+  subjectOf: { "@id": `${absolute(cve.page)}#article` },
+  sameAs: [links.linkedin, links.github, links.x, links.writeups],
 };
 
 const triada = {
@@ -72,6 +72,40 @@ const website = {
   description: site.description,
   inLanguage: "en",
   publisher: { "@id": id("person") },
+};
+
+const crumbs = (name: string, path: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: site.name, item: home },
+    { "@type": "ListItem", position: 2, name, item: absolute(path) },
+  ],
+});
+
+export const cvePage = {
+  title: `${cve.id}: Unauthenticated Denial of Service in Outline`,
+  description: `How ${cve.id} let anyone with a public share link stall an Outline server through search, which versions are affected and how it was fixed. By Adarsh SR.`,
+};
+
+const article = {
+  "@type": "TechArticle",
+  "@id": `${absolute(cve.page)}#article`,
+  url: absolute(cve.page),
+  mainEntityOfPage: absolute(cve.page),
+  headline: cvePage.title,
+  description: cvePage.description,
+  image: absolute(shareImage.url),
+  datePublished: cve.written,
+  dateModified: cve.written,
+  inLanguage: "en",
+  author: { "@type": "Person", "@id": id("person"), name: site.name, url: home },
+  about: { "@type": "Thing", name: cve.id, sameAs: [cve.record, cve.nvd] },
+  citation: [cve.advisory, cve.vulncheck],
+};
+
+export const cveGraph = {
+  "@context": "https://schema.org",
+  "@graph": [website, person, triada, article, crumbs(cve.id, cve.page)],
 };
 
 export const homeGraph = {
@@ -117,12 +151,6 @@ export const galleryGraph = {
       primaryImageOfPage: { "@id": `${absolute(photoUrl(portrait))}#image` },
       image: [portrait, ...eventPhotos].map(imageObject),
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.name, item: home },
-        { "@type": "ListItem", position: 2, name: "Photos", item: absolute("/gallery/") },
-      ],
-    },
+    crumbs("Photos", "/gallery/"),
   ],
 };

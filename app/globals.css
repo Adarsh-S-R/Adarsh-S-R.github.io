@@ -170,6 +170,11 @@
     }
   }
 
+  /* Light and dark fade into each other while the sun and moon turn past one another. */
+  .theme-icon {
+    view-transition-name: theme-icon;
+  }
+
   .press {
     transition:
       scale 0.15s,
@@ -180,7 +185,7 @@
     scale: 0.95;
   }
 
-  @keyframes signal {
+  @keyframes icon-out {
     to {
       background-position-x: 8px;
     }
@@ -317,4 +322,18 @@
   .skip-link:focus {
     top: 16px;
   }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(theme-icon) {
+  animation: icon-out 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+::view-transition-new(theme-icon) {
+  animation: icon-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

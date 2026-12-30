@@ -4,26 +4,29 @@ import { expertise } from "@/lib/content";
 
 export function Expertise() {
   return (
-    <Section id="expertise" title="Expertise">
-      {/* No gap between the columns: the line in each drawing runs on into the next. */}
-      <ul className="grid gap-y-12 md:max-lg:grid-cols-2 lg:grid-cols-5">
-        {expertise.map(({ area, drawing, alt, skills, tools }) => (
-          <li key={area} className="flex items-start gap-6 lg:flex-col lg:gap-5">
-            <div className="w-28 flex-none lg:w-full">
-              <DotDrawing name={drawing} alt={`${alt}, drawn in dots`} />
+    <Section
+      id="expertise"
+      title="Expertise"
+      intro="Vulnerability assessment and penetration testing (VAPT) for web, mobile, network and desktop software."
+    >
+      {/* Three cells over two. The gaps show the colour behind, which draws the hairlines. */}
+      <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-6">
+        {expertise.map(({ area, drawing, alt, text, tools }) => (
+          <li
+            key={area}
+            className="flex flex-col gap-3 bg-ground p-6 sm:last:col-span-2 lg:col-span-2 lg:p-7 lg:nth-[n+4]:col-span-3"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="title text-[25px]">{area}</h3>
+              <div className="-mr-2 w-24 flex-none">
+                <DotDrawing name={drawing} alt={`${alt}, drawn in dots`} />
+              </div>
             </div>
-            <div className="flex flex-col gap-3">
-              <h3 className="title text-[25px] lg:text-xl lg:whitespace-nowrap xl:text-[22px]">{area}</h3>
-              <ul className="flex flex-col gap-1 text-soft">
-                {skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-              <p className="pt-2 text-[15px] text-muted">
-                <span className="sr-only">Tools: </span>
-                {tools}
-              </p>
-            </div>
+            <p className="max-w-[46ch] text-soft">{text}</p>
+            <p className="mt-auto pt-1 text-base text-muted">
+              <span className="sr-only">Tools: </span>
+              {tools}
+            </p>
           </li>
         ))}
       </ul>

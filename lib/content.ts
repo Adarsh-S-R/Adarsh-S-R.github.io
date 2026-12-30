@@ -165,7 +165,7 @@ export type Expertise = {
   area: string;
   drawing: SurfaceDrawing;
   alt: string;
-  skills: readonly string[];
+  text: string;
   tools: string;
 };
 
@@ -174,35 +174,35 @@ export const expertise: readonly Expertise[] = [
     area: "Web and API",
     drawing: "web",
     alt: "A browser window",
-    skills: ["Access control", "Authentication, OAuth", "Business logic", "Injection and XSS"],
+    text: "Broken access control, login and OAuth flaws, business logic abuse and injection.",
     tools: "Burp Suite, ffuf, sqlmap",
   },
   {
     area: "Mobile",
     drawing: "mobile",
     alt: "A phone",
-    skills: ["Android and iOS apps", "Runtime analysis", "TLS pinning bypass", "WebView security"],
+    text: "Android and iOS apps, from stored data and biometric login to the APIs behind them.",
     tools: "Frida, Objection, MobSF",
-  },
-  {
-    area: "Windows thick client",
-    drawing: "desktop",
-    alt: "A desktop computer",
-    skills: ["Reverse engineering", "Local service testing", "File access controls", "Licence enforcement"],
-    tools: "Ghidra",
   },
   {
     area: "Network and AD",
     drawing: "network",
     alt: "A hub connected to six hosts",
-    skills: ["AD attack paths", "Kerberos delegation", "SMB relay exposure", "Service exposure"],
-    tools: "Nmap, Nessus, KeylineAD",
+    text: "Attack paths to domain control through Kerberos, delegation, excessive rights and SMB relay.",
+    tools: "Nmap, Nessus, BloodHound, KeylineAD",
+  },
+  {
+    area: "Windows thick client",
+    drawing: "desktop",
+    alt: "A desktop computer",
+    text: "Reverse engineering of desktop software, covering local services, file permissions and licence checks.",
+    tools: "Ghidra",
   },
   {
     area: "Development",
     drawing: "code",
     alt: "A terminal",
-    skills: ["Security tooling", "Test automation", "Web platforms", "Data pipelines"],
+    text: "Security tools and platforms of my own, including KeylineAD, TRIADA Threat and a CTF platform.",
     tools: "Go, Python, TypeScript",
   },
 ];

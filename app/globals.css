@@ -13,6 +13,7 @@
   --dot: #d3d6d9;
   --rule: #e4e6e8;
   --accent: #c1272d;
+  --grain: 0.34;
   --glass: rgb(255 255 255 / 0.72);
   --glass-edge: rgb(23 25 27 / 0.1);
   --glass-shine: rgb(255 255 255 / 0.9);
@@ -33,6 +34,7 @@
   --dot: #383f45;
   --rule: #1f2326;
   --accent: #ec5358;
+  --grain: 0.3;
   --glass: rgb(24 27 30 / 0.5);
   --glass-edge: rgb(255 255 255 / 0.11);
   --glass-shine: rgb(255 255 255 / 0.12);
@@ -75,6 +77,23 @@
     line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* A still film of grain over the page. The specks are black and white, so one tile suits both themes. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background: url("./grain.png") 0 0 / 96px;
+    opacity: var(--grain);
+  }
+
+  @media (prefers-contrast: more), print {
+    body::after {
+      display: none;
+    }
   }
 
   a,

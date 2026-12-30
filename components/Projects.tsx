@@ -35,7 +35,7 @@ export function Projects() {
       <div className="grid gap-x-8 gap-y-3 border-t border-rule pt-12 sm:grid-cols-2 lg:grid-cols-4">
         {others.map(({ name, drawing, alt, text, stack, links }) => (
           <article key={name} className="row-span-4 grid grid-rows-subgrid pb-9 lg:pb-0">
-            <div className="mb-2 max-w-64">
+            <div className="mb-2 max-w-64 lg:max-w-none">
               <DotDrawing name={drawing} alt={alt} />
             </div>
             <h3 className="title text-2xl">{name}</h3>

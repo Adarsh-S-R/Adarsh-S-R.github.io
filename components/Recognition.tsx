@@ -4,7 +4,7 @@ import { credentials, placings } from "@/lib/content";
 export function Recognition() {
   return (
     <Section id="recognition" title="Recognition">
-      <p className="max-w-[27em] font-serif text-[clamp(26px,3vw,36px)] leading-[1.28] tracking-[-0.018em] text-pretty">
+      <p className="max-w-[32em] font-serif text-[clamp(26px,3vw,36px)] leading-[1.28] tracking-[-0.018em] text-balance">
         <strong className="font-medium text-accent">Top 1%</strong> on TryHackMe, and on CTFtime in India with team
         TRIADA.
       </p>

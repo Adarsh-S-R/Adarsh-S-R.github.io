@@ -15,7 +15,7 @@ type EntryProps = { drawing: WorkDrawing; alt: string; title: string; meta: stri
 
 function Entry({ drawing, alt, title, meta, children, link }: EntryProps) {
   return (
-    <article className="flex flex-col gap-3">
+    <article className="row-span-5 grid grid-rows-subgrid max-md:pb-13 max-md:last:pb-0">
       <div className="mb-2 w-47.5">
         <DotDrawing name={drawing} alt={alt} />
       </div>
@@ -30,7 +30,8 @@ function Entry({ drawing, alt, title, meta, children, link }: EntryProps) {
 export function Research() {
   return (
     <Section id="research" title="Research">
-      <div className="grid gap-16 md:grid-cols-2">
+      {/* Both entries share five rows, so their names, text and links line up. */}
+      <div className="grid gap-x-16 gap-y-3 md:grid-cols-2">
         <Entry
           drawing="letter"
           alt="A signed letter with a red seal, drawn in dots"

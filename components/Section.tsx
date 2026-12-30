@@ -9,7 +9,7 @@ export function Section({ id, title, intro, children }: Props) {
         <h2 id={`${id}-title`} className="heading">
           {title}
         </h2>
-        {intro && <p className="max-w-[58ch] text-soft">{intro}</p>}
+        {intro && <p className="max-w-[58ch] text-soft lg:max-w-none">{intro}</p>}
       </div>
       {children}
     </section>

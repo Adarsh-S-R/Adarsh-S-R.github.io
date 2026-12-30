@@ -26,9 +26,9 @@ export function Experience() {
         <ol className="border-b border-rule">
           {experience.map(({ role, date, text, link }) => (
             <li key={role} className="flex flex-col gap-1 border-t border-rule py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+              <div className="flex justify-between gap-x-6 max-sm:flex-col sm:items-baseline">
                 <h3 className="title text-[23px]">{role}</h3>
-                <p className="text-base text-muted tabular-nums">{date}</p>
+                <p className="flex-none text-base text-muted tabular-nums">{date}</p>
               </div>
               <p className="max-w-[58ch] text-soft">{text}</p>
               {link && (

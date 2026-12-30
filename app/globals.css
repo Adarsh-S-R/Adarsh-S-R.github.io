@@ -187,7 +187,17 @@
 
   @keyframes icon-out {
     to {
-      background-position-x: 8px;
+      opacity: 0;
+      rotate: 90deg;
+      scale: 0.4;
+    }
+  }
+
+  @keyframes icon-in {
+    from {
+      opacity: 0;
+      rotate: -90deg;
+      scale: 0.4;
     }
   }
 
@@ -197,6 +207,14 @@
     font-size: clamp(36px, 4.4vw, 52px);
     line-height: 1.08;
     letter-spacing: -0.022em;
+  }
+
+  .heading {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.2vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
   .title {

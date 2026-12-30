@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DotDrawing } from "@/components/DotDrawing";
 import { ExternalLink } from "@/components/ExternalLink";
 import { Section } from "@/components/Section";
+import { links } from "@/lib/content";
 import type { WorkDrawing } from "@/lib/dots/work";
 import { cve } from "@/lib/site";
 
@@ -34,6 +35,11 @@ export function Research() {
           alt="A signed letter with a red seal, drawn in dots"
           title="Zetozone Technologies"
           meta="Critical, responsible disclosure, December 2026"
+          link={
+            <ExternalLink href={links.zetozoneLetter} context="Zetozone Technologies">
+              Acknowledgment letter
+            </ExternalLink>
+          }
         >
           Reported <Key>unauthenticated RCE</Key>, <Key>arbitrary file read and write</Key>, and{" "}
           <Key>licence forgery</Key> in the company’s business software. The vendor validated the reports and issued a

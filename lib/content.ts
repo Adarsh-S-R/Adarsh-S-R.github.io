@@ -8,7 +8,9 @@ export const links = {
   github: "https://github.com/Adarsh-S-R",
   x: "https://x.com/adarsh_sr_",
   writing: "https://research.triada.in",
-  resume: "https://drive.google.com/file/d/1BI2RREeq4Jsf9JGOp1NExh6F5hIzq6j3/view?usp=sharing",
+  writeups: "https://adarshsr.gitbook.io/writeups/",
+  zetozoneLetter: "https://drive.google.com/file/d/18BUdgaRgePVXXdMCCdHOIO2MYO6L1AE3/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1tyinHjWd2fVu3YAHVWgjmyLXGOvyHDNw/view?usp=sharing",
 } as const;
 
 export const navigation = [

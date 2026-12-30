@@ -1,28 +1,45 @@
+import { ExternalLink } from "@/components/ExternalLink";
 import { Section } from "@/components/Section";
-import { experience } from "@/lib/content";
+import { experience, record } from "@/lib/content";
 
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <p className="max-w-[27em] font-serif text-[clamp(26px,3vw,36px)] leading-[1.28] tracking-[-0.018em] text-pretty">
-        <strong className="font-medium text-accent">More than 380 findings</strong> reported across 22 client
-        engagements, covering web, API, mobile and internal networks.
-      </p>
-      <ol className="grid gap-y-11 pt-3 sm:grid-cols-2 lg:grid-cols-4">
-        {experience.map(({ role, date, text }, i) => (
-          <li key={role} className="group flex flex-col gap-2">
-            <div aria-hidden className="mb-3.5 flex h-4 items-center">
-              <span
-                className={`flex-none rounded-full transition duration-300 group-hover:scale-130 group-hover:bg-accent ${i === 0 ? "size-4 bg-accent" : "size-[11px] bg-ink"}`}
-              />
-              {i < experience.length - 1 && <span className="dotted-line mx-2 flex-1 max-lg:hidden" />}
-            </div>
-            <h3 className="title text-[25px]">{role}</h3>
-            <p className="text-base text-muted">{date}</p>
-            <p className="pr-5 text-soft">{text}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
+          <dl className="flex gap-x-12">
+            {record.map(({ value, label }, i) => (
+              <div key={label} className="flex flex-col-reverse gap-1">
+                <dt className="text-base text-muted">{label}</dt>
+                <dd
+                  className={`font-serif text-[clamp(52px,6vw,76px)] leading-none tracking-[-0.03em] ${i === 0 ? "text-accent" : ""}`}
+                >
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="max-w-[38ch] text-soft">
+            For clients in insurance, finance, healthcare, utilities, manufacturing and education.
+          </p>
+        </div>
+        <ol className="border-b border-rule">
+          {experience.map(({ role, date, text, link }) => (
+            <li key={role} className="flex flex-col gap-1 border-t border-rule py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                <h3 className="title text-[23px]">{role}</h3>
+                <p className="text-base text-muted tabular-nums">{date}</p>
+              </div>
+              <p className="max-w-[58ch] text-soft">{text}</p>
+              {link && (
+                <ExternalLink href={link.href} context={role}>
+                  {link.label}
+                </ExternalLink>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

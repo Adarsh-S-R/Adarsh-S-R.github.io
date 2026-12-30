@@ -35,28 +35,37 @@ export const heroScenes = [
   },
 ] as const;
 
-export const experience = [
+export const record = [
+  { value: "380+", label: "findings reported" },
+  { value: "22", label: "client engagements" },
+] as const;
+
+export type Role = { role: string; date: string; text: string; link?: { label: string; href: string } };
+
+export const experience: readonly Role[] = [
   {
     role: "Security Consultant",
-    date: "Aug 2026 to now",
-    text: "Client security assessments, from scoping and testing to reporting and retest.",
+    date: "Sep 2026 to now",
+    text: "Client assessments of applications, APIs and internal networks, from scoping to report and retest.",
   },
   {
     role: "Security Analyst Intern",
     date: "Feb to Jul 2026",
-    text: "Penetration testing on client engagements, followed by a full‑time role.",
-  },
-  {
-    role: "Core team, VULNCON",
-    date: "May 2024 to now",
-    text: "Design and web development for a national security conference.",
+    text: "Hands-on testing and reporting for client engagements, which led to the full‑time role.",
   },
   {
     role: "Founder, TRIADA",
     date: "Apr 2024 to now",
-    text: "Lead of a CTF team ranked in the top 1% in India, and organiser of a national CTF.",
+    text: "Lead a CTF team ranked in the top 1% in India. Hosted TRIADA CTF 2025 and 2026, with combined prizes worth over Rs. 10 lakh.",
+    link: { label: "triada.in", href: "https://triada.in" },
   },
-] as const;
+  {
+    role: "Core team, VULNCON",
+    date: "May 2024 to now",
+    text: "Design and web development for a national security conference with over 500 attendees.",
+    link: { label: "vulncon.in", href: "https://vulncon.in" },
+  },
+];
 
 export type Finding = { id: FindingDrawing; severity: string; area: string; title: string; text: string };
 

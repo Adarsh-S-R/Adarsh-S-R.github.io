@@ -7,7 +7,7 @@ export function Hero() {
       <HeroStage>
         <div className="flex max-w-175 flex-1 basis-130 flex-col gap-5">
           <h1 className="display text-balance">I test software and networks for security flaws.</h1>
-          <div className="flex gap-5.5 max-sm:flex-col sm:items-center">
+          <div className="flex gap-x-5.5 gap-y-4 max-sm:flex-col sm:items-center">
             <Portrait />
             <p className="max-w-[50ch] text-lg/[1.55] text-soft">
               I’m Adarsh SR, a security consultant and penetration tester based in Bangalore. I assess web applications,

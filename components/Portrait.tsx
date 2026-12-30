@@ -7,7 +7,7 @@ export function Portrait() {
       photo={portrait}
       sizes="92px"
       priority
-      className="size-23 rounded-full object-cover grayscale transition-[filter] duration-500 hover:grayscale-0 active:grayscale-0"
+      className="size-18 sm:size-23 rounded-full object-cover grayscale transition-[filter] duration-500 hover:grayscale-0 active:grayscale-0"
     />
   );
 }

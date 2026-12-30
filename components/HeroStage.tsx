@@ -58,8 +58,14 @@ export function HeroStage({ children }: { children: ReactNode }) {
       onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
       onPointerLeave={() => setHovered(false)}
     >
-      <canvas ref={canvas} role="img" aria-label={scene.alt} className="block aspect-200/82 w-full" />
-      <div className="flex flex-wrap justify-between gap-x-16 gap-y-9 pt-11">
+      {/* On short screens the drawing gives up height, so the words below it are in view without scrolling. */}
+      <canvas
+        ref={canvas}
+        role="img"
+        aria-label={scene.alt}
+        className="mx-auto block aspect-200/82 w-full sm:max-w-[max(30rem,(100svh-24.5rem)*2.44)]"
+      />
+      <div className="flex flex-wrap justify-between gap-x-16 gap-y-7 pt-7 lg:pt-8">
         {children}
         <div className="flex w-full flex-col justify-between gap-6 sm:max-w-90">
           <div className="flex min-h-37 flex-col gap-2.5">
@@ -81,7 +87,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
               >
                 <span
                   className={`block h-[3px] w-full origin-center transition duration-300 group-hover:scale-y-200 group-active:scale-y-200 ${
-                    i === index ? "bg-accent" : "bg-dot group-hover:bg-muted"
+                    i === index ? "bg-accent" : "bg-muted/45 group-hover:bg-muted"
                   }`}
                 />
               </button>

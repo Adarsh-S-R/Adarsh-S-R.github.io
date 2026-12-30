@@ -1,42 +1,30 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
-
-function useMounted(): boolean {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-}
+import { flushSync } from "react-dom";
 
 export function ThemeToggle() {
-  const mounted = useMounted();
   const { resolvedTheme, setTheme } = useTheme();
-  const isDark = mounted && resolvedTheme === "dark";
+
+  const toggle = () => {
+    const change = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || typeof document.startViewTransition !== "function") return change();
+    document.startViewTransition(() => flushSync(change));
+  };
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={mounted ? (isDark ? "Switch to light theme" : "Switch to dark theme") : "Toggle theme"}
-      className="icon-btn relative overflow-hidden"
+      onClick={toggle}
+      aria-label="Switch between light and dark theme"
+      className="press inline-flex size-11 items-center justify-center text-muted hover:text-ink"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={mounted && isDark ? "sun" : "moon"}
-          initial={{ opacity: 0, rotate: -60, scale: 0.6 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 60, scale: 0.6 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center"
-        >
-          {mounted && isDark ? <Sun size={16} /> : <Moon size={16} />}
-        </motion.span>
-      </AnimatePresence>
+      <span className="theme-icon">
+        <Moon aria-hidden size={18} strokeWidth={1.6} className="dark:hidden" />
+        <Sun aria-hidden size={18} strokeWidth={1.6} className="hidden dark:block" />
+      </span>
     </button>
   );
 }

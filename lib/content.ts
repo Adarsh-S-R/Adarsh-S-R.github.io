@@ -1,199 +1,234 @@
-export const findingsCount = "300+";
-export const engagementsCount = "19+";
-
-export const summary =
-  "Application security consultant specialising in authorization and business logic testing across web, REST API, and Android. Reported 300+ findings over 19+ client engagements in insurance, financial services, healthcare, utilities, and manufacturing, including broken object level authorization on payment and claims endpoints and session lifecycle failures missed by prior audits. Founder of TRIADA, a top 1% nationally ranked CTF team.";
-
-export const experience = [
-  {
-    role: "Security Consultant",
-    org: "Offenlix Labs",
-    date: "Aug 2026 – Present",
-    bullets: [
-      "BOLA across payment, document, and permissions endpoints",
-      "Session and JWT lifecycle failures",
-      "19+ client-ready pentest reports, CVSS-rated",
-    ],
-  },
-  {
-    role: "Security Analyst Intern",
-    org: "Offenlix Labs",
-    date: "Feb 2026 – Jul 2026",
-    bullets: [
-      "Unauthenticated data exposure via filter bypass",
-      "Android OAuth and biometric flaws via SAST/DAST",
-      "Subdomain takeover and EOL CVEs",
-    ],
-  },
-  {
-    role: "Founder and Team Lead",
-    org: "TRIADA",
-    date: "Apr 2024 – Present",
-    bullets: [
-      "TRIADA CTF 2026: 70+ teams, Rs. 4.3L+ prize pool",
-      "Grew team to top 1% on CTFtime nationally",
-      "50+ original challenges designed",
-    ],
-  },
-  {
-    role: "Core Team Member",
-    org: "VULNCON",
-    date: "May 2024 – Present",
-    bullets: ["Built the event web interface, 500+ attendees"],
-  },
-] as const;
-
-export const education = {
-  org: "Yenepoya University",
-  detail: "Bachelor of Computer Applications, specialising in Cybersecurity, Ethical Hacking, and Digital Forensics",
-  location: "Bangalore, India",
-  date: "Oct 2023 – 2026",
-};
-
-export const certifications = [
-  { org: "APIsec University", cred: "Certified API Security Analyst (CASA)" },
-  { org: "XM Cyber", cred: "Exposure Management Expert" },
-] as const;
-
-export const skillGroups = [
-  {
-    title: "Testing",
-    items: ["Authorization & business logic", "Web / API / Android pentesting", "SAST / DAST", "Threat modeling"],
-  },
-  { title: "Tooling", items: ["Burp Suite", "sqlmap", "Frida", "MobSF", "Nmap", "ffuf", "Ghidra"] },
-  { title: "Standards", items: ["OWASP Top 10", "OWASP MASVS", "CVSS v3.1", "CWE"] },
-  { title: "Engineering", items: ["Python", "TypeScript", "Next.js", "Prisma", "Docker", "GitHub Actions"] },
-] as const;
-
-export const projects = [
-  {
-    name: "Proct",
-    tagline: "Assessment platform with a published threat model.",
-    desc: "Quiz platform for institutional assessment built on Next.js, React, Prisma, and NextAuth: 22,000 lines across 29 API routes with 22 test suites. Every integrity control is enforced server-side, including sequencing, timing, and grading, so a tampered browser cannot read ahead, extend its own time, or recover an answer key. Published a threat model separating enforced controls from detection-only signals.",
-    tags: ["Next.js", "Prisma", "NextAuth", "Threat modelling"],
-  },
-  {
-    name: "TRIADA Threat",
-    tagline: "Real-time cyber threat intelligence on an interactive 3D globe.",
-    desc: "Aggregates ransomware activity, actively exploited CVEs, botnet C2 infrastructure, scanner activity, and security news on an interactive 3D globe, with live event streaming, filtering, and country-level exploration. Integrates ransomware.live, CISA KEV, NVD, EPSS, abuse.ch, SANS ISC, and MITRE ATT&CK. Server-side aggregation built for resilience: caching, request deduplication, upstream failure isolation, and rate limiting, with CSP, security headers, and server-only secrets in production.",
-    tags: ["Next.js", "Three.js", "TypeScript", "Vitest", "GitHub Actions"],
-    links: [
-      { label: "threat.triada.in", href: "https://threat.triada.in" },
-      { label: "GitHub", href: "https://github.com/Team-Triada/triada-threat" },
-    ],
-  },
-  {
-    name: "TRIADA News",
-    tagline: "AI-enriched threat intelligence pipeline.",
-    desc: "Aggregates 34 security sources hourly through GitHub Actions, covering vendor advisories, threat research, national CERTs, and cloud security bulletins. Extracts CVE identifiers, cross-references the CISA Known Exploited Vulnerabilities catalog, and classifies severity. Model output is treated as untrusted input: every AI response is schema-validated and sanitised, with a deterministic rule-based fallback on failure.",
-    tags: ["Next.js", "GitHub Actions", "Gemini", "CISA KEV"],
-    links: [
-      { label: "news.triada.in", href: "https://news.triada.in" },
-      { label: "GitHub", href: "https://github.com/Team-Triada/triada-news" },
-    ],
-  },
-  {
-    name: "SOC Automation Toolkit",
-    tagline: "Python toolkit built for SOC workflows during a TCS engagement.",
-    desc: "Log parsing, anomaly detection, and threat-intel enrichment via AbuseIPDB, VirusTotal, and OTX, with automated HTML reporting.",
-    tags: ["SOC", "Threat intel", "Automation"],
-  },
-  {
-    name: "DorkIQ",
-    tagline: "Reconnaissance tool that generates targeted search dorks.",
-    desc: "Finds exposed files, admin panels, and misconfigured endpoints across a target's public footprint.",
-    tags: ["Recon tooling"],
-    links: [{ label: "GitHub", href: "https://github.com/Adarsh-S-R/DorkIQ" }],
-  },
-  {
-    name: "Web Pentesting Playground",
-    tagline: "Deliberately vulnerable training application.",
-    desc: "Covers 10+ vulnerability classes including SQL injection, XSS, IDOR, SSRF, and insecure file upload, with guided exploitation scenarios used in student training.",
-    tags: ["Training platform"],
-    links: [{ label: "GitHub", href: "https://github.com/Adarsh-S-R/web-pentest-playground" }],
-  },
-] as const;
-
-export const communityStats = [
-  { value: "Top 1%", label: "CTFtime rank, India" },
-  { value: "50+", label: "Challenges authored" },
-  { value: "70+", label: "Teams at CTF 2026" },
-  { value: "₹5.3L+", label: "Prize pool, all events" },
-] as const;
-
-export const communityEvents = [
-  {
-    name: "TRIADA CTF 2026",
-    desc: "24-hour national competition. 70+ teams, 150+ players, 20,359 submissions, prize pool above Rs. 4.3 lakh, secured through direct sponsor outreach, run on in-house CTFd infrastructure.",
-  },
-  {
-    name: "TRIADA CTF 2025",
-    desc: "The first CTF held at the university. 100+ participants, challenge design across web, crypto, forensics, and OSINT, sponsorship secured. Established the event that became CTF 2026.",
-  },
-] as const;
-
-export const achievements = [
-  "Top 1% national ranking on CTFtime · Top 1% on TryHackMe",
-  "1st Runner Up, Threat Hunting Village CTF, Seasides Goa, 2025",
-  "2nd Runner Up, Seasides Offline CTF, 2026",
-  "2nd Runner Up, B5CTF, BSides Bangalore",
-  "5th Place, bi0s CTF",
-  "Finalist, IBM National Hackathon, 2024",
-] as const;
-
-export const gallery = [
-  {
-    src: "/photos/team.png",
-    alt: "Adarsh SR with the TRIADA CTF 2026 team, a top 1% nationally ranked CTF team",
-    caption: "TRIADA CTF 2026 team",
-    w: 2515,
-    h: 1059,
-  },
-  {
-    src: "/photos/Adarsh_triada.jpg",
-    alt: "Adarsh SR, application security consultant, at CTFx with CloudSEK",
-    caption: "CTFx, CloudSEK",
-    w: 812,
-    h: 707,
-  },
-  {
-    src: "/photos/team.jpg",
-    alt: "Adarsh SR at VULNCON 2024, a national cybersecurity conference",
-    caption: "VULNCON 2024",
-    w: 1061,
-    h: 707,
-  },
-  {
-    src: "/photos/img_null.jpg",
-    alt: "Adarsh SR at a malware analysis and reverse engineering training session",
-    caption: "Malware analysis training",
-    w: 1108,
-    h: 791,
-  },
-  {
-    src: "/photos/Seasides_thv.jpg",
-    alt: "Adarsh SR receiving 1st Runner Up at the Threat Hunting Village CTF, Seasides Goa",
-    caption: "Seasides, Goa",
-    w: 1565,
-    h: 816,
-  },
-  {
-    src: "/photos/vulnteam.jpg",
-    alt: "Adarsh SR with the organizing team at VULNCON 2025",
-    caption: "VULNCON 2025",
-    w: 1108,
-    h: 791,
-  },
-] as const;
+import type { FindingDrawing } from "./dots/findings";
+import type { SurfaceDrawing } from "./dots/surfaces";
+import type { WorkDrawing } from "./dots/work";
 
 export const links = {
   email: "adarshtriada@gmail.com",
   linkedin: "https://linkedin.com/in/adarsh-sr",
   github: "https://github.com/Adarsh-S-R",
   x: "https://x.com/adarsh_sr_",
-  ctftime: "https://ctftime.org/team/303057",
-  triada: "https://triada.in",
-  vulncon: "https://vulncon.in",
+  writing: "https://research.triada.in",
   writeups: "https://adarshsr.gitbook.io/writeups/",
-  resume: "https://drive.google.com/file/d/1BI2RREeq4Jsf9JGOp1NExh6F5hIzq6j3/view?usp=sharing",
+  zetozoneLetter: "https://drive.google.com/file/d/18BUdgaRgePVXXdMCCdHOIO2MYO6L1AE3/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1tyinHjWd2fVu3YAHVWgjmyLXGOvyHDNw/view?usp=sharing",
+} as const;
+
+export const navigation = [
+  { label: "Findings", section: "findings" },
+  { label: "Projects", section: "projects" },
+  { label: "Contact", section: "contact" },
+] as const;
+
+export const heroScenes = [
+  {
+    title: "Attack path to domain control",
+    text: "A standard user account can lead to control of an entire domain. KeylineAD maps these paths in Active Directory.",
+    alt: "A network drawn in dots, with one path to the largest node in red",
+  },
+  {
+    title: "Broken access control",
+    text: "When an application does not verify ownership, a single account can reach every record.",
+    alt: "A wall of records drawn in dots, one filled in and all the others outlined in red",
+  },
+  {
+    title: "Incomplete authentication",
+    text: "A login may request three identity checks and enforce only one of them.",
+    alt: "Three gates in a row, the first solid and the other two only dotted, with a red line passing through all of them",
+  },
+] as const;
+
+export const record = [
+  { value: "380+", label: "findings reported" },
+  { value: "22", label: "client engagements" },
+] as const;
+
+export type Role = { role: string; date: string; text: string; link?: { label: string; href: string } };
+
+export const experience: readonly Role[] = [
+  {
+    role: "Security Consultant",
+    date: "Sep 2026 to now",
+    text: "Client assessments of applications, APIs and internal networks, from scoping to report and retest.",
+  },
+  {
+    role: "Security Analyst Intern",
+    date: "Feb to Jul 2026",
+    text: "Hands-on testing and reporting for client engagements, which led to the full‑time role.",
+  },
+  {
+    role: "Founder, TRIADA",
+    date: "Apr 2024 to now",
+    text: "Lead a CTF team ranked in the top 1% in India. Hosted TRIADA CTF 2025 and 2026, with combined prizes worth over Rs. 10 lakh.",
+    link: { label: "triada.in", href: "https://triada.in" },
+  },
+  {
+    role: "Core team, VULNCON",
+    date: "May 2024 to now",
+    text: "Design and web development for a national security conference with over 500 attendees.",
+    link: { label: "vulncon.in", href: "https://vulncon.in" },
+  },
+];
+
+export type Finding = { id: FindingDrawing; severity: string; area: string; title: string; text: string };
+
+export const findings: readonly Finding[] = [
+  {
+    id: "loginBypass",
+    severity: "Critical",
+    area: "Web and API",
+    title: "Authentication bypass",
+    text: "A Protobuf login enforced only one of its three identity checks. Requests without the other two were still accepted.",
+  },
+  {
+    id: "accountTakeover",
+    severity: "Critical",
+    area: "Mobile and API",
+    title: "Account takeover",
+    text: "The API validated a key pair without confirming its owner, so one customer’s token could modify another customer’s account.",
+  },
+  {
+    id: "paymentRedirect",
+    severity: "Critical",
+    area: "Web",
+    title: "Payment redirection",
+    text: "Broken authorization was combined with a missing CSRF check. A proof of concept showed that vendor payments could be redirected.",
+  },
+  {
+    id: "appToCloud",
+    severity: "Critical",
+    area: "Mobile and cloud",
+    title: "Mobile app to cloud access",
+    text: "An identity pool exposed in an Android build issued temporary cloud credentials with write access in production.",
+  },
+  {
+    id: "domainControl",
+    severity: "Critical",
+    area: "Active Directory",
+    title: "Excessive domain privileges",
+    text: "A disabled account retained the GenericAll right over the entire domain.",
+  },
+  {
+    id: "nonceReuse",
+    severity: "High",
+    area: "Cryptography",
+    title: "Nonce reuse in biometric login",
+    text: "A fixed AES-GCM IV was reused for every encryption, weakening the protection of stored credentials.",
+  },
+];
+
+export type Project = {
+  name: string;
+  drawing: WorkDrawing;
+  alt: string;
+  text: string;
+  stack: string;
+  /** Empty while the repository is private. */
+  links: readonly { label: string; href: string }[];
 };
+
+export const projects: readonly Project[] = [
+  {
+    name: "KeylineAD",
+    drawing: "directory",
+    alt: "A directory tree drawn in dots, with one red path climbing to the top",
+    text: "Open-source Active Directory auditor in a single binary. It runs 197 checks on a live domain or offline data, maps attack paths to Tier 0 and shows what each fix would change before anyone touches production. Results export as PDF reports or BloodHound data.",
+    stack: "Go, SQLite",
+    links: [
+      { label: "Visit site", href: "https://adarsh.triada.in/keylinead-web/" },
+      { label: "View repo", href: "https://github.com/Adarsh-S-R/KeylineAD" },
+    ],
+  },
+  {
+    name: "TRIADA Threat",
+    drawing: "globe",
+    alt: "A turning globe drawn in dots, with red signals",
+    text: "Live map of ransomware claims, exploited vulnerabilities and botnet servers.",
+    stack: "Next.js, Three.js",
+    links: [{ label: "View repo", href: "https://github.com/Team-Triada/triada-threat" }],
+  },
+  {
+    name: "TRIADA News",
+    drawing: "headlines",
+    alt: "A moving list of headlines drawn in dots, some flagged in red",
+    text: "Hourly security news from more than 30 sources, with exploited vulnerabilities flagged.",
+    stack: "Next.js, GitHub Actions, Gemini",
+    links: [{ label: "View repo", href: "https://github.com/Team-Triada/triada-news" }],
+  },
+  {
+    name: "Proct",
+    drawing: "quiz",
+    alt: "A countdown clock beside four answers, one chosen, drawn in dots",
+    text: "Online quiz platform with question order, timing and grading enforced on the server.",
+    stack: "Next.js, Prisma, PostgreSQL",
+    links: [],
+  },
+  {
+    name: "TRIADA Labs",
+    drawing: "flag",
+    alt: "A red flag waving on a pole, drawn in dots",
+    text: "CTF platform with team management, dynamic scoring and a live scoreboard.",
+    stack: "React, Express, MariaDB",
+    links: [],
+  },
+];
+
+export type Expertise = {
+  area: string;
+  drawing: SurfaceDrawing;
+  alt: string;
+  text: string;
+  tools: string;
+};
+
+export const expertise: readonly Expertise[] = [
+  {
+    area: "Web and API",
+    drawing: "web",
+    alt: "A browser window",
+    text: "Broken access control, login and OAuth flaws, business logic abuse and injection.",
+    tools: "Burp Suite, ffuf, sqlmap",
+  },
+  {
+    area: "Mobile",
+    drawing: "mobile",
+    alt: "A phone",
+    text: "Android and iOS apps, from stored data and biometric login to the APIs behind them.",
+    tools: "Frida, Objection, MobSF",
+  },
+  {
+    area: "Network and AD",
+    drawing: "network",
+    alt: "A hub connected to six hosts",
+    text: "Attack paths to domain control through Kerberos, delegation, excessive rights and SMB relay.",
+    tools: "Nmap, Nessus, BloodHound, KeylineAD",
+  },
+  {
+    area: "Windows thick client",
+    drawing: "desktop",
+    alt: "A desktop computer",
+    text: "Reverse engineering of desktop software, covering local services, file permissions and licence checks.",
+    tools: "Ghidra",
+  },
+  {
+    area: "Development",
+    drawing: "code",
+    alt: "A terminal",
+    text: "Security tools and platforms of my own, including KeylineAD, TRIADA Threat and a CTF platform.",
+    tools: "Go, Python, TypeScript",
+  },
+];
+
+export const topOnePercent = ["CTFtime India, with TRIADA", "TryHackMe"] as const;
+
+export const placings = [
+  { rank: "2nd", event: "Threat Hunting Village CTF", place: "Seasides Goa, 2025" },
+  { rank: "3rd", event: "Seasides Offline CTF", place: "2026" },
+  { rank: "3rd", event: "B5CTF", place: "BSides Bangalore" },
+  { rank: "5th", event: "bi0s CTF", place: "" },
+] as const;
+
+export const credentials = [
+  { name: "Certified API Security Analyst", issuer: "APIsec University" },
+  { name: "Exposure Management Expert", issuer: "XM Cyber" },
+  { name: "BCA, Cybersecurity and Digital Forensics", issuer: "Yenepoya University, 2023 to 2026" },
+] as const;

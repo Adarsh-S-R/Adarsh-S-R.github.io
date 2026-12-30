@@ -1,27 +1,18 @@
 import type { MetadataRoute } from "next";
+import { eventPhotos, photoUrl, portrait } from "@/lib/photos";
+import { absolute, cve, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const lastModified = new Date().toISOString().slice(0, 10);
-const siteUrl = "https://adarsh.triada.in";
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = site.updated;
   return [
+    { url: absolute("/"), lastModified, images: [absolute(photoUrl(portrait))] },
+    { url: absolute(cve.page), lastModified },
     {
-      url: `${siteUrl}/`,
+      url: absolute("/gallery/"),
       lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-      images: [
-        `${siteUrl}/photos/og-image.png`,
-        `${siteUrl}/photos/A_sq.png`,
-        `${siteUrl}/photos/team.png`,
-        `${siteUrl}/photos/Adarsh_triada.jpg`,
-        `${siteUrl}/photos/team.jpg`,
-        `${siteUrl}/photos/img_null.jpg`,
-        `${siteUrl}/photos/Seasides_thv.jpg`,
-        `${siteUrl}/photos/vulnteam.jpg`,
-      ],
+      images: [portrait, ...eventPhotos].map((photo) => absolute(photoUrl(photo))),
     },
   ];
 }

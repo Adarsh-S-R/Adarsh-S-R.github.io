@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Mark } from "@/components/Mark";
+import { ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { links, navigation } from "@/lib/content";
 
 /** How far down the screen a section must reach before it counts as current. */
 const READING_LINE = 0.4;
+/** The pill opens past the first distance and closes before the second, so it never flickers between them. */
+const PILL_ON = 32;
+const PILL_OFF = 8;
+
+/** Sections with no link of their own light up the link before them. */
+const PARENT: Record<string, string> = { research: "findings", expertise: "projects", recognition: "projects" };
 
 function useScrollState() {
   const [state, setState] = useState({ scrolled: false, current: "" });
@@ -20,8 +26,11 @@ function useScrollState() {
       const reached = [...document.querySelectorAll("section[id]")].findLast(
         (section) => section.getBoundingClientRect().top <= line
       );
-      const next = { scrolled: window.scrollY > 8, current: reached?.id ?? "" };
-      setState((last) => (last.scrolled === next.scrolled && last.current === next.current ? last : next));
+      const current = reached ? (PARENT[reached.id] ?? reached.id) : "";
+      setState((last) => {
+        const scrolled = window.scrollY > (last.scrolled ? PILL_OFF : PILL_ON);
+        return last.scrolled === scrolled && last.current === current ? last : { scrolled, current };
+      });
     };
     const request = () => {
       if (!frame) frame = requestAnimationFrame(read);
@@ -57,20 +66,16 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`sticky top-0 z-20 border-b bg-ground transition-colors ${
-        scrolled || open ? "border-rule" : "border-transparent"
-      }`}
-    >
-      <div className="page flex h-16 items-center justify-between">
-        <Link href="/" onClick={close} className="flex min-h-11 items-center gap-3 font-medium">
-          <Mark className="h-[21px]" />
+    <header data-scrolled={scrolled} data-open={open} className="nav sticky top-0 z-20">
+      <div className="nav-bar flex h-16 items-center justify-between px-7 md:h-18">
+        <span aria-hidden className="nav-glass max-md:hidden" />
+        <Link href="/" onClick={close} className="nav-name flex min-h-11 items-center font-medium">
           Adarsh SR
         </Link>
 
-        <div className="flex items-center md:gap-3 lg:gap-5">
+        <div className="nav-links flex items-center md:gap-7">
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex gap-5 text-base lg:gap-8">
+            <ul className="flex gap-7 text-base">
               {navigation.map(({ label, section }) => {
                 const active = section === current;
                 return (
@@ -78,17 +83,11 @@ export function Header() {
                     <Link
                       href={`/#${section}`}
                       aria-current={active ? "location" : undefined}
-                      className={`group relative flex h-11 items-center transition-colors hover:text-ink ${
+                      className={`flex h-11 items-center transition-colors duration-300 hover:text-ink ${
                         active ? "text-ink" : "text-muted"
                       }`}
                     >
                       {label}
-                      <span
-                        aria-hidden
-                        className={`absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 rounded-full transition duration-300 ${
-                          active ? "bg-accent" : "scale-0 bg-muted group-hover:scale-100"
-                        }`}
-                      />
                     </Link>
                   </li>
                 );
@@ -99,21 +98,24 @@ export function Header() {
             href={links.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="dither ml-2 hidden h-9 items-center border border-ink px-4 text-base md:flex"
+            className="hidden h-11 items-center gap-1 text-base text-muted transition-colors duration-300 hover:text-ink md:flex"
           >
             Resume
+            <ArrowUpRight aria-hidden size={15} strokeWidth={1.6} />
           </a>
-          <ThemeToggle />
-          <button
-            ref={menuButton}
-            type="button"
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpen(!open)}
-            className="press ml-2 flex h-11 items-center md:hidden"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
+          <div className="flex items-center">
+            <ThemeToggle />
+            <button
+              ref={menuButton}
+              type="button"
+              aria-expanded={open}
+              aria-controls="menu"
+              onClick={() => setOpen(!open)}
+              className="press ml-2 flex h-11 items-center md:hidden"
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -121,7 +123,7 @@ export function Header() {
         id="menu"
         aria-label="Menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-rule bg-ground md:hidden"
+        className="menu absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-rule bg-ground md:hidden"
       >
         <ul className="page flex flex-col pt-2 pb-8">
           {navigation.map(({ label, section }) => (

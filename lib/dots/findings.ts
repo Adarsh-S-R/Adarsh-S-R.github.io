@@ -2,7 +2,9 @@ import type { Drawing, Plot } from "./drawing";
 import { distance, ease, inside, noise, onFrame, toSegment, wrap, type Point } from "./geometry";
 
 const LOOP = 7.5;
-const looped = (plot: Plot): Drawing => ({ plot: (x, y, s) => plot(x, y, s % LOOP), rest: 4.6 });
+/** How much faster than real time the scenes play. */
+const SPEED = 1.5;
+const looped = (plot: Plot): Drawing => ({ plot: (x, y, s) => plot(x, y, (s * SPEED) % LOOP), rest: 4.6 / SPEED });
 const dashed = (x: number, y: number, every: number) => (x + y) % every === 0;
 
 /** Three identity checks reach a server. Two are removed, and it opens anyway. */

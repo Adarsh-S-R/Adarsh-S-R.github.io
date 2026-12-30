@@ -10,7 +10,6 @@ export function mountDrawing(canvas: HTMLCanvasElement, drawing: Drawing) {
 
   const stage = createStage({
     canvas,
-    interval: () => (lens.open || lens.moving ? 0 : 40),
     draw(now, still) {
       const context = canvas.getContext("2d");
       if (!context) return;

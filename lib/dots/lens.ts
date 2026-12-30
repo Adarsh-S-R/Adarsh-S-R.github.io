@@ -1,4 +1,7 @@
-const EASE = 0.14;
+/** Time constants of the bend opening and of it following the pointer, in milliseconds. */
+const OPEN_MS = 110;
+const FOLLOW_MS = 55;
+const settle = (elapsed: number, constant: number) => 1 - Math.exp(-elapsed / constant);
 /** A tap is brief, so the bend stays a moment after the finger lifts. */
 const TAP_HOLD_MS = 450;
 
@@ -18,6 +21,9 @@ export function createLens({ canvas, columns, radius, strength, onChange }: Lens
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let x = 0;
   let y = 0;
+  let toX = 0;
+  let toY = 0;
+  let stepped = 0;
   let push = 0;
   let pull = 0;
   let hold = 0;
@@ -27,8 +33,13 @@ export function createLens({ canvas, columns, radius, strength, onChange }: Lens
     clearTimeout(hold);
     const box = canvas.getBoundingClientRect();
     const scale = columns / box.width;
-    x = (event.clientX - box.left) * scale;
-    y = (event.clientY - box.top) * scale;
+    toX = (event.clientX - box.left) * scale;
+    toY = (event.clientY - box.top) * scale;
+    // A closed lens opens where the pointer is instead of sliding over from its last place.
+    if (push <= 0.01) {
+      x = toX;
+      y = toY;
+    }
     pull = 1;
     onChange();
   };
@@ -48,16 +59,19 @@ export function createLens({ canvas, columns, radius, strength, onChange }: Lens
   canvas.addEventListener("pointercancel", onEnd);
 
   return {
-    /** Moves the lens on by one frame. */
+    /** Moves the lens on by the time since the last frame, at the same speed on every screen. */
     step() {
-      push += (pull - push) * EASE;
+      const now = performance.now();
+      const elapsed = Math.min(now - stepped, 50);
+      stepped = now;
+      push += (pull - push) * settle(elapsed, OPEN_MS);
+      const follow = settle(elapsed, FOLLOW_MS);
+      x += (toX - x) * follow;
+      y += (toY - y) * follow;
     },
     /** True while the lens is still opening or closing. */
     get moving() {
-      return Math.abs(pull - push) > 0.01;
-    },
-    get open() {
-      return push > 0.01;
+      return Math.abs(pull - push) > 0.01 || (push > 0.01 && Math.hypot(toX - x, toY - y) > 0.05);
     },
     /** How far to move the dot at a position, as a multiple of its offset from the pointer. */
     bend(cellX: number, cellY: number): readonly [number, number] {

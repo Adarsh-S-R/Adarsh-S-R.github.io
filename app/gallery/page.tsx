@@ -39,7 +39,7 @@ function Row({ photos, first }: { photos: readonly PhotoData[]; first: boolean }
           <figure key={photo.file} style={{ flexGrow: ratio }} className="flex min-w-0 flex-col gap-3 sm:basis-0">
             <Photo
               photo={photo}
-              sizes={`(min-width: 1176px) ${Math.round(11.2 * share)}px, (min-width: 640px) ${share}vw, calc(100vw - 56px)`}
+              sizes={`(min-width: 1720px) ${Math.round(14.24 * share)}px, (min-width: 640px) ${share}vw, calc(100vw - 56px)`}
               priority={first}
               className="h-auto w-full"
             />

@@ -7,9 +7,9 @@ export function Experience() {
     <Section id="experience" title="Experience">
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
-          <dl className="flex gap-x-12">
+          <dl className="flex gap-x-8 sm:gap-x-12">
             {record.map(({ value, label }, i) => (
-              <div key={label} className="flex flex-col-reverse gap-1">
+              <div key={label} className="flex flex-col-reverse justify-end gap-1">
                 <dt className="text-base text-muted">{label}</dt>
                 <dd
                   className={`font-serif text-[clamp(52px,6vw,76px)] leading-none tracking-[-0.03em] ${i === 0 ? "text-accent" : ""}`}

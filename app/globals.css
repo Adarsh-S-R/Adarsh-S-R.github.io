@@ -2,6 +2,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* 1176px on a laptop, wider on larger screens. */
+  --page: clamp(1176px, 86vw, 1480px);
   color-scheme: light;
   --ground: #ffffff;
   --ink: #17191b;
@@ -118,7 +120,7 @@
 @layer components {
   .page {
     width: 100%;
-    max-width: 1176px;
+    max-width: var(--page);
     margin-inline: auto;
     padding-inline: 28px;
   }
@@ -269,7 +271,7 @@
     }
 
     .nav-bar {
-      --bar: min(100cqw, 1176px);
+      --bar: min(100cqw, var(--page));
       --pill: 580px;
       position: relative;
       width: var(--bar);

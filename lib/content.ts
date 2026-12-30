@@ -120,10 +120,10 @@ export const projects: readonly Project[] = [
     name: "KeylineAD",
     drawing: "directory",
     alt: "A directory tree drawn in dots, with one red path climbing to the top",
-    text: "Open-source Active Directory auditor with 197 checks, attack paths to Tier 0 and a preview of each fix.",
+    text: "Open-source Active Directory auditor in a single binary. It runs 197 checks on a live domain or offline data, maps attack paths to Tier 0 and shows what each fix would change before anyone touches production. Results export as PDF reports or BloodHound data.",
     stack: "Go, SQLite",
     links: [
-      { label: "Visit site", href: "https://adarsh.triada.in/keylinead-web" },
+      { label: "Visit site", href: "https://adarsh.triada.in/keylinead-web/" },
       { label: "View repo", href: "https://github.com/Adarsh-S-R/KeylineAD" },
     ],
   },

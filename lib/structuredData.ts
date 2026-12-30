@@ -29,7 +29,7 @@ const person = {
   description: site.description,
   address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressRegion: "Karnataka", addressCountry: "IN" },
   worksFor: { "@type": "Organization", name: "Offenlix Labs" },
-  memberOf: { "@type": "Organization", name: "VULNCON", url: "https://vulncon.in" },
+  memberOf: [{ "@id": id("triada") }, { "@type": "Organization", name: "VULNCON", url: "https://vulncon.in" }],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Yenepoya University" },
   hasCredential: credentials.slice(0, 2).map(({ name, issuer }) => ({
     "@type": "EducationalOccupationalCredential",
@@ -118,6 +118,7 @@ export const homeGraph = {
       url: home,
       name: site.title,
       description: site.description,
+      dateModified: site.updated,
       inLanguage: "en",
       isPartOf: { "@id": id("website") },
       primaryImageOfPage: { "@id": `${absolute(photoUrl(portrait))}#image` },
@@ -125,14 +126,18 @@ export const homeGraph = {
     },
     person,
     triada,
-    ...projects.map(({ name, text, links: [main, ...others] }) => ({
-      "@type": "CreativeWork",
-      name,
-      description: text,
-      ...(main && { url: main.href }),
-      ...(others.length > 0 && { sameAs: others.map(({ href }) => href) }),
-      author: { "@id": id("person") },
-    })),
+    article,
+    ...projects.map(({ name, text, links: projectLinks }) => {
+      const repository = projectLinks.find(({ href }) => href.startsWith("https://github.com/"))?.href;
+      return {
+        "@type": repository ? "SoftwareSourceCode" : "CreativeWork",
+        name,
+        description: text,
+        ...(projectLinks[0] && { url: projectLinks[0].href }),
+        ...(repository && { codeRepository: repository }),
+        author: { "@id": id("person") },
+      };
+    }),
   ],
 };
 
@@ -141,6 +146,7 @@ export const galleryGraph = {
   "@graph": [
     website,
     person,
+    triada,
     {
       "@type": "ImageGallery",
       "@id": `${absolute("/gallery/")}#page`,

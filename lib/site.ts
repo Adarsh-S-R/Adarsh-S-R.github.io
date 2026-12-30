@@ -1,5 +1,7 @@
 export const site = {
   url: "https://adarsh.triada.in",
+  /** Change this when the content changes. Search engines ignore dates that move on every build. */
+  updated: "2026-12-30",
   name: "Adarsh SR",
   title: "Adarsh SR | Security Consultant and Penetration Tester",
   description:

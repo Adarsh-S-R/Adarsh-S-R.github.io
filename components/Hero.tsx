@@ -10,8 +10,8 @@ export function Hero() {
           <div className="flex gap-5.5 max-sm:flex-col sm:items-center">
             <Portrait />
             <p className="max-w-[50ch] text-lg/[1.55] text-soft">
-              I’m Adarsh SR, a security consultant based in Bangalore. I assess web applications, APIs, mobile apps,
-              Windows thick clients and internal networks, and lead the CTF team TRIADA.
+              I’m Adarsh SR, a security consultant and penetration tester based in Bangalore. I assess web applications,
+              APIs, mobile apps, Windows thick clients and internal networks, and lead the CTF team TRIADA.
             </p>
           </div>
         </div>

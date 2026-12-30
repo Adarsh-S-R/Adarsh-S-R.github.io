@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { eventPhotos, photoUrl, portrait } from "@/lib/photos";
-import { absolute } from "@/lib/site";
+import { absolute, cve, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date().toISOString().slice(0, 10);
+  const lastModified = site.updated;
   return [
     { url: absolute("/"), lastModified, images: [absolute(photoUrl(portrait))] },
+    { url: absolute(cve.page), lastModified },
     {
       url: absolute("/gallery/"),
       lastModified,

@@ -12,7 +12,7 @@ const imageObject = (photo: Photo) => ({
   contentUrl: absolute(photoUrl(photo)),
   width: photo.width,
   height: photo.height,
-  caption: photo.caption,
+  ...(photo.caption && { caption: photo.caption }),
   description: photo.alt,
 });
 

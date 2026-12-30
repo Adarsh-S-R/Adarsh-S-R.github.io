@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/BackLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
-import { eventPhotos, photoUrl, portrait } from "@/lib/photos";
+import { galleryRows, photoUrl, portrait, type Photo as PhotoData } from "@/lib/photos";
 import { site } from "@/lib/site";
 import { galleryGraph } from "@/lib/structuredData";
 
@@ -26,37 +27,44 @@ export const metadata: Metadata = {
   twitter: { card: "summary", creator: "@adarsh_sr_", title, description, images: [image] },
 };
 
+/** Photos in a row share one height: each takes width in proportion to its shape, so nothing is cropped. */
+function Row({ photos, first }: { photos: readonly PhotoData[]; first: boolean }) {
+  const total = photos.reduce((sum, { width, height }) => sum + width / height, 0);
+  return (
+    <div className="flex gap-6 max-sm:flex-col max-sm:gap-10">
+      {photos.map((photo) => {
+        const ratio = photo.width / photo.height;
+        const share = Math.round((ratio / total) * 100);
+        return (
+          <figure key={photo.file} style={{ flexGrow: ratio }} className="flex min-w-0 flex-col gap-3 sm:basis-0">
+            <Photo
+              photo={photo}
+              sizes={`(min-width: 1176px) ${Math.round(11.2 * share)}px, (min-width: 640px) ${share}vw, calc(100vw - 56px)`}
+              priority={first}
+              className="h-auto w-full"
+            />
+            {photo.caption && <figcaption className="text-base text-muted">{photo.caption}</figcaption>}
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Gallery() {
   return (
     <>
       <JsonLd data={galleryGraph} />
-      <div className="grid items-end gap-x-16 gap-y-10 pt-8 md:grid-cols-2">
-        <div className="flex flex-col gap-5">
-          <h1 className="display">Photos of Adarsh SR</h1>
-          <p className="max-w-[44ch] text-lg/[1.55] text-soft">
-            Security conferences, CTF competitions and community events.
-          </p>
-        </div>
-        <figure className="flex flex-col gap-3">
-          <Photo
-            photo={portrait}
-            sizes="(min-width: 768px) 528px, calc(100vw - 56px)"
-            priority
-            className="h-auto w-full"
-          />
-          <figcaption className="text-base text-muted">{portrait.caption}</figcaption>
-        </figure>
+      <div className="flex flex-col gap-5 pt-8">
+        <BackLink href="/">Back to home</BackLink>
+        <h1 className="display">Photos of Adarsh SR</h1>
+        <p className="max-w-[44ch] text-lg/[1.55] text-soft">
+          Security conferences, CTF competitions and community events.
+        </p>
       </div>
-      <div className="grid items-start gap-x-12 gap-y-16 pt-20 md:grid-cols-2">
-        {eventPhotos.map((photo) => (
-          <figure key={photo.file} className="flex flex-col gap-3">
-            <Photo
-              photo={photo}
-              sizes="(min-width: 768px) 536px, calc(100vw - 56px)"
-              className="h-auto w-full"
-            />
-            <figcaption className="text-base text-muted">{photo.caption}</figcaption>
-          </figure>
+      <div className="flex flex-col gap-10 pt-14">
+        {galleryRows.map((photos, i) => (
+          <Row key={photos[0]?.file} photos={photos} first={i === 0} />
         ))}
       </div>
     </>

@@ -14,10 +14,10 @@ const newsreader = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const schibsted = localFont({
-  src: "./fonts/schibsted-grotesk-latin.woff2",
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
   weight: "400 500",
-  variable: "--font-schibsted",
+  variable: "--font-geist",
 });
 
 export const metadata: Metadata = {
@@ -65,7 +65,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${schibsted.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${geist.variable}`}>
       <head>
         {/* GitHub Pages cannot send HTTP headers, so the CSP ships as a meta tag.
             Production only: the dev server needs eval(), which this policy blocks. */}

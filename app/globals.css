@@ -41,7 +41,7 @@
   --color-dot: var(--dot);
   --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
